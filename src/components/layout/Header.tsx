@@ -16,22 +16,9 @@ interface HeaderProps {
 /**
  * Sticky Navigation Bar BEST BATCH (Section 01):
  * - Transparan menyatu di atas Hero saat berada di puncak halaman, berubah menjadi
- *   solid putih dengan garis batas saat pengguna melakukan scroll.
- * - Menampilkan 7 elemen utama: Logo, 6 tautan menu, Language Switcher (EN | ID), dan Cart.
- *
- * TATA LETAK & PENGEMBANGAN LOGO BARU:
- * Saat ini menggunakan tipografi wordmark `BEST\BATCH` dari desain asli.
- * Jika suatu saat ingin menggunakan file gambar logo baru di `public/logo/best-batch-logo.svg`:
- * 1. Letakkan file gambar ke dalam folder `public/logo/`
- * 2. Ganti blok <span> wordmark di bawah dengan sintaks Next.js Image berikut:
- *    <Image
- *      src="/logo/best-batch-logo.svg"
- *      alt="BEST BATCH Logo"
- *      width={140}
- *      height={36}
- *      priority
- *      className="h-8 w-auto object-contain"
- *    />
+ *   solid putih dengan garis batas saat pengguna melakukan scroll atau membuka menu mobile.
+ * - Menghindari `backdrop-blur` pada wrapper header agar `position: fixed` pada drawer
+ *   navigasi mobile tidak terpotong oleh containing block CSS.
  *
  * Digunakan oleh: src/app/[locale]/layout.tsx
  */
@@ -47,12 +34,19 @@ export function Header({ locale, navLabels }: HeaderProps) {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    document.body.style.overflow = mobileOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileOpen]);
+
   return (
     <header
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 h-[76px] flex items-center transition-all duration-300",
+        "fixed top-0 left-0 right-0 z-50 h-[76px] flex items-center transition-colors duration-300",
         scrolled || mobileOpen
-          ? "bg-white/95 backdrop-blur-sm border-b border-[#232322]/15 shadow-[0_2px_12px_rgba(0,0,0,0.03)]"
+          ? "bg-white border-b border-[#232322]/15 shadow-[0_2px_12px_rgba(0,0,0,0.04)]"
           : "bg-transparent border-b border-transparent"
       )}
     >
@@ -107,7 +101,7 @@ export function Header({ locale, navLabels }: HeaderProps) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label="Toggle Menu"
             aria-expanded={mobileOpen}
-            className="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-full hover:bg-[#ecece8]"
+            className="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-full hover:bg-[#ecece8] text-[#232322]"
           >
             <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2">
               {mobileOpen ? (

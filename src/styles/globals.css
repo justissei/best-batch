@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   DESIGN TOKENS — Diekstrak dari bestbatch.html
+   Digunakan oleh: src/app/[locale]/layout.tsx & seluruh komponen
+   ============================================================ */
+:root {
+  --white: #ffffff;
+  --paper: #f6f5f2;
+  --paper-2: #efeeea;
+  --ink: #232322;
+  --grey-900: #3a3a38;
+  --grey-700: #8b8c8e;
+  --grey-500: #a9aaab;
+  --grey-300: #d8d6d0;
+  --grey-200: #e4e2dc;
+  --grey-100: #ecece8;
+  --line: rgba(35, 35, 34, 0.14);
+
+  --font-display: var(--font-oswald), "Oswald", sans-serif;
+  --font-body: var(--font-inter), "Inter", sans-serif;
+  --font-mono: var(--font-jetbrains), "JetBrains Mono", monospace;
+
+  --ease: cubic-bezier(0.22, 0.68, 0.35, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background-color: var(--white);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+}
+
+.font-mono-code {
+  font-family: var(--font-mono);
+}
+
+/* Batch Stamp Badge khas BEST BATCH */
+.stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.375rem 0.75rem;
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  background: var(--white);
+  transform: rotate(-1.1deg);
+}
+
+.stamp::before {
+  content: "●";
+  font-size: 0.5rem;
+  color: var(--grey-500);
+}
+
+.stamp--ghost {
+  border-color: var(--grey-300);
+  color: var(--grey-700);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

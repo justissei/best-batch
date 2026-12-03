@@ -1,0 +1,109 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About Us",
+    "products": "Our Products",
+    "space": "Our Space",
+    "shop": "Shop",
+    "contact": "Contact",
+    "cart": "Cart"
+  },
+  "hero": {
+    "eyebrow": "Uncommonly Made ◆ Uncommon Good",
+    "title": "Coffee Roastery and Artisan Pastry",
+    "subtitle": "Crafted daily by hand. Freshly roasted small-batch specialty coffee and artisan pastries straight from our oven.",
+    "ctaPrimary": "Explore Menu",
+    "ctaSecondary": "Discover Our Story"
+  },
+  "story": {
+    "eyebrow": "Our Story & Journal",
+    "title": "Crafting the Perfect Batch, Every Single Day.",
+    "roasteryTitle": "The Roastery",
+    "roasteryBody": "We roast specialty-grade green coffee in drum batches capped at 12kg — small enough that every profile is dialed in by taste, not scaled up by guesswork. Each bag is stamped with its own lot number, roast date, and origin.",
+    "bakeryTitle": "The Bakery",
+    "bakeryBody": "Pastry is built with the same discipline: laminated dough folded over three days, custards set the morning they're served, and cakes baked in batches sized to sell out.",
+    "quote": "“We built BEST BATCH around a simple rule: if we can't stand behind a batch, we don't sell it.”",
+    "quoteAuthor": "— BEST BATCH Roastery & Bakery Team",
+    "journalTitle": "Notes From The Roast Log & Bake Sheet",
+    "readMore": "Read Full Story"
+  },
+  "products": {
+    "eyebrow": "Our Products",
+    "title": "Coffee, Pastry & Gear Catalogue",
+    "subtitle": "Filter by category to explore our in-store bar menu, order fresh pastries via branch WhatsApp, or shop roasted beans and merchandise online.",
+    "tabs": {
+      "all": "All",
+      "coffee-menu": "Coffee Menu",
+      "coffee-beans": "Coffee Beans",
+      "pastry": "Pastries & Baked Goods",
+      "merch": "Merchandise"
+    },
+    "actions": {
+      "inStore": "View Details / Visit Store",
+      "whatsapp": "Order via WhatsApp",
+      "ecommerce": "Add to Cart"
+    },
+    "availableAt": "Available at:",
+    "selectBranchFirst": "Select your target branch before ordering via WhatsApp:"
+  },
+  "space": {
+    "eyebrow": "Our Space",
+    "title": "Discover Your Nearest BEST/BATCH",
+    "subtitle": "Our three venues across North Jakarta and PIK 2 — each pulling from the same roast log and bake sheet.",
+    "viewDetails": "View Details",
+    "openMaps": "Open in Google Maps",
+    "facilities": "Branch Facilities",
+    "reserveHere": "Reserve at This Branch",
+    "selectBranchPrompt": "Select Your Target Branch"
+  },
+  "reservation": {
+    "eyebrow": "Table Reservation",
+    "title": "Table Reservation via WhatsApp",
+    "subtitle": "Select your branch first, fill in your visit schedule, and confirm directly with our staff on WhatsApp.",
+    "branchLabel": "Target Branch (Required)",
+    "nameLabel": "Customer Name",
+    "dateLabel": "Reservation Date",
+    "timeLabel": "Preferred Time",
+    "guestsLabel": "Number of Guests",
+    "notesLabel": "Additional Notes (Optional)",
+    "submitButton": "Continue to Branch WhatsApp",
+    "branchGuardNote": "Verify the selected branch above before launching WhatsApp."
+  },
+  "shopReviews": {
+    "shopEyebrow": "Online Store",
+    "shopTitle": "Best-Selling Beans & Merchandise",
+    "viewAllProducts": "View All Products",
+    "reviewsEyebrow": "Customer Reviews",
+    "reviewsTitle": "What Guests Say About BEST/BATCH",
+    "viewAllReviews": "View All Reviews"
+  },
+  "checkout": {
+    "eyebrow": "Checkout",
+    "title": "Shipping & Payment",
+    "subtitle": "Enter your delivery details and choose your payment method — all fees are calculated before confirmation.",
+    "shippingInfo": "Shipping Information",
+    "shippingMethod": "Shipping Method",
+    "paymentMethod": "Payment Method",
+    "orderSummary": "Order Summary",
+    "subtotal": "Subtotal",
+    "shipping": "Shipping",
+    "surcharge": "Payment Surcharge",
+    "total": "Total",
+    "confirmPay": "Confirm & Pay",
+    "emptyCart": "Your shopping cart is currently empty."
+  },
+  "contact": {
+    "eyebrow": "Contact & Wholesale",
+    "title": "Branch Inquiries & B2B Partnerships",
+    "subtitle": "Select a branch for daily store questions, or apply for wholesale coffee and pastry supply for your café, hotel, or office.",
+    "wholesaleTitle": "Wholesale & Partnerships",
+    "wholesaleDesc": "We supply cafés, hotels, and offices with small-batch coffee, daily pastries, and barista calibration."
+  },
+  "footer": {
+    "tagline": "Specialty coffee, roasted small. Artisan pastry, baked daily. One counter, no shortcuts.",
+    "navigation": "Navigation",
+    "locations": "Our Locations",
+    "contact": "Contact & Hours",
+    "rights": "© 2026 BEST BATCH. All rights reserved."
+  }
+}

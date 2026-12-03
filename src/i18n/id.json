@@ -1,0 +1,109 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About Us",
+    "products": "Our Products",
+    "space": "Our Space",
+    "shop": "Shop",
+    "contact": "Contact",
+    "cart": "Keranjang"
+  },
+  "hero": {
+    "eyebrow": "Uncommonly Made ◆ Uncommon Good",
+    "title": "Coffee Roastery and Artisan Pastry",
+    "subtitle": "Dibuat setiap hari dengan tangan. Biji kopi yang baru disangrai dalam batch kecil dan pastry artisan segar dari oven.",
+    "ctaPrimary": "Explore Menu",
+    "ctaSecondary": "Discover Our Story"
+  },
+  "story": {
+    "eyebrow": "Our Story & Journal",
+    "title": "Crafting the Perfect Batch, Every Single Day.",
+    "roasteryTitle": "The Roastery",
+    "roasteryBody": "Kami menyangrai biji kopi spesialti dalam drum berkapasitas maksimal 12kg — cukup kecil agar setiap profil rasa dikalibrasi dengan presisi, bukan sekadar diperbanyak. Setiap kemasan dicap dengan nomor lot, tanggal sangrai, dan asal kebun.",
+    "bakeryTitle": "The Bakery",
+    "bakeryBody": "Pastry kami dibuat dengan disiplin yang sama: adonan laminasi dilipat selama tiga hari, custard dimasak pada pagi hari penyajian, dan kue dipanggang sesuai kapasitas habis harian.",
+    "quote": "“Kami membangun BEST BATCH dengan satu aturan sederhana: jika kami tidak bisa menjamin kualitas satu batch, kami tidak akan menjualnya.”",
+    "quoteAuthor": "— Tim Roastery & Bakery BEST BATCH",
+    "journalTitle": "Catatan Roast Log & Bake Sheet",
+    "readMore": "Baca Kisah Lengkap"
+  },
+  "products": {
+    "eyebrow": "Our Products",
+    "title": "Katalog Kopi, Pastry & Perlengkapan",
+    "subtitle": "Pilih kategori untuk melihat menu di gerai, pemesanan pastry via WhatsApp cabang, atau belanja biji kopi & merchandise secara online.",
+    "tabs": {
+      "all": "Semua",
+      "coffee-menu": "Coffee Menu",
+      "coffee-beans": "Coffee Beans",
+      "pastry": "Pastries & Baked Goods",
+      "merch": "Merchandise"
+    },
+    "actions": {
+      "inStore": "View Details / Visit Store",
+      "whatsapp": "Order via WhatsApp",
+      "ecommerce": "Add to Cart"
+    },
+    "availableAt": "Tersedia di:",
+    "selectBranchFirst": "Pilih cabang tujuan sebelum memesan via WhatsApp:"
+  },
+  "space": {
+    "eyebrow": "Our Space",
+    "title": "Discover Your Nearest BEST/BATCH",
+    "subtitle": "Tiga cabang kami di Jakarta Utara dan PIK 2 — masing-masing terhubung dengan catatan sangrai dan dapur pastry yang sama.",
+    "viewDetails": "View Details",
+    "openMaps": "Buka di Google Maps",
+    "facilities": "Fasilitas Cabang",
+    "reserveHere": "Reservasi di Cabang Ini",
+    "selectBranchPrompt": "Pilih Cabang Tujuan Anda"
+  },
+  "reservation": {
+    "eyebrow": "Table Reservation",
+    "title": "Reservasi Meja via WhatsApp",
+    "subtitle": "Pilih cabang terlebih dahulu, lengkapi jadwal kunjungan, dan konfirmasi langsung bersama tim gerai kami di WhatsApp.",
+    "branchLabel": "Cabang Tujuan (Wajib Dipilih)",
+    "nameLabel": "Nama Pemesan",
+    "dateLabel": "Tanggal Reservasi",
+    "timeLabel": "Jam Kunjungan",
+    "guestsLabel": "Jumlah Tamu",
+    "notesLabel": "Catatan Tambahan (Opsional)",
+    "submitButton": "Lanjutkan ke WhatsApp Cabang",
+    "branchGuardNote": "Pastikan cabang di atas sudah sesuai sebelum mengirim pesan WhatsApp."
+  },
+  "shopReviews": {
+    "shopEyebrow": "Online Store",
+    "shopTitle": "Biji Kopi & Merchandise Pilihan",
+    "viewAllProducts": "View All Products",
+    "reviewsEyebrow": "Customer Reviews",
+    "reviewsTitle": "Kata Mereka Tentang BEST/BATCH",
+    "viewAllReviews": "Lihat Semua Ulasan"
+  },
+  "checkout": {
+    "eyebrow": "Checkout",
+    "title": "Pengiriman & Pembayaran",
+    "subtitle": "Lengkapi alamat pengiriman dan pilih metode pembayaran — seluruh biaya dihitung transparan sebelum konfirmasi.",
+    "shippingInfo": "Informasi Pengiriman",
+    "shippingMethod": "Metode Pengiriman",
+    "paymentMethod": "Metode Pembayaran",
+    "orderSummary": "Ringkasan Pesanan",
+    "subtotal": "Subtotal",
+    "shipping": "Ongkos Kirim",
+    "surcharge": "Biaya Layanan",
+    "total": "Total Pembayaran",
+    "confirmPay": "Confirm & Pay",
+    "emptyCart": "Keranjang belanja Anda masih kosong."
+  },
+  "contact": {
+    "eyebrow": "Contact & Wholesale",
+    "title": "Hubungi Cabang atau Kemitraan B2B",
+    "subtitle": "Pilih cabang untuk pertanyaan operasional harian, atau ajukan kemitraan pasokan kopi & pastry untuk kafe, hotel, dan kantor Anda.",
+    "wholesaleTitle": "Wholesale & Partnerships",
+    "wholesaleDesc": "Kami memasok kafe, hotel, dan kantor dengan kopi small-batch dan pastry harian beserta pelatihan barista."
+  },
+  "footer": {
+    "tagline": "Specialty coffee, roasted small. Artisan pastry, baked daily. One counter, no shortcuts.",
+    "navigation": "Navigasi",
+    "locations": "Lokasi Cabang",
+    "contact": "Kontak & Jam Buka",
+    "rights": "© 2026 BEST BATCH. Hak cipta dilindungi."
+  }
+}

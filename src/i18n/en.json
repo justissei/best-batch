@@ -6,7 +6,8 @@
     "space": "Our Space",
     "shop": "Shop",
     "contact": "Contact",
-    "cart": "Cart"
+    "cart": "Cart",
+    "account": "Account"
   },
   "hero": {
     "eyebrow": "Uncommonly Made ◆ Uncommon Good",
@@ -90,7 +91,15 @@
     "surcharge": "Payment Surcharge",
     "total": "Total",
     "confirmPay": "Confirm & Pay",
-    "emptyCart": "Your shopping cart is currently empty."
+    "emptyCart": "Your shopping cart is currently empty.",
+    "fullName": "Full Name",
+    "phone": "Phone Number (+62)",
+    "address": "Full Address",
+    "city": "City",
+    "postalCode": "Postal Code",
+    "loading": "Checking your session…",
+    "processing": "Processing…",
+    "orderFailed": "Your order could not be saved. Please try again."
   },
   "contact": {
     "eyebrow": "Contact & Wholesale",
@@ -105,5 +114,32 @@
     "locations": "Our Locations",
     "contact": "Contact & Hours",
     "rights": "© 2026 BEST BATCH. All rights reserved."
+  },
+  "auth": {
+    "eyebrow": "BEST BATCH Account",
+    "titleLogin": "Sign in to your account",
+    "titleRegister": "Create a new account",
+    "subtitle": "Your cart, shipping address and order history are saved to your account.",
+    "tabLogin": "Sign in",
+    "tabRegister": "Register",
+    "fullName": "Full Name",
+    "email": "Email",
+    "password": "Password (min. 6 characters)",
+    "submitLogin": "Sign in",
+    "submitRegister": "Register",
+    "processing": "Processing…",
+    "checkEmail": "Account created. Check your email to confirm it, then sign in.",
+    "genericError": "Something went wrong. Please try again."
+  },
+  "account": {
+    "eyebrow": "Account",
+    "title": "My Account",
+    "signedInAs": "Signed in as",
+    "logout": "Sign out",
+    "orders": "Order History",
+    "noOrders": "No orders yet.",
+    "loading": "Loading…",
+    "loadFailed": "Could not load your order history.",
+    "total": "Total"
   }
 }

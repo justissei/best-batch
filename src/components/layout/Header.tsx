@@ -2,11 +2,17 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 // import Image from "next/image"; // <-- Aktifkan saat mengganti wordmark dengan file logo di /public/logo/
 import { useCart } from "@/hooks/useCart";
+import { useAuth } from "@/hooks/useAuth";
 import { cn } from "@/lib/utils";
 import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
 import { Navigation } from "./Navigation";
+
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 interface HeaderProps {
   locale: string;
@@ -26,13 +32,16 @@ export function Header({ locale, navLabels }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const { totalQuantity } = useCart();
+  const { user } = useAuth();
 
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 24);
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  // Header solid setelah scroll > 24px; ScrollTrigger hanya membaca posisi, tidak menganimasikan <header>.
+  useGSAP(() => {
+    ScrollTrigger.create({
+      start: 24,
+      end: "max",
+      onToggle: (self) => setScrolled(self.isActive),
+    });
+  });
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
@@ -77,7 +86,24 @@ export function Header({ locale, navLabels }: HeaderProps) {
 
         {/* Kontrol Kanan: Language Switcher + Shopping Cart + Burger */}
         <div className="flex items-center gap-3">
-          <LanguageSwitcher currentLocale={locale} />
+          {/* Di mobile, pengalih bahasa dipindah ke dalam drawer agar header tidak sesak */}
+          <div className="hidden md:block">
+            <LanguageSwitcher currentLocale={locale} />
+          </div>
+
+          <Link
+            href={user ? `/${locale}/account` : `/${locale}/login`}
+            aria-label={navLabels.account}
+            className="relative inline-flex items-center justify-center w-9 h-9 rounded-full hover:bg-[#ecece8] transition-colors text-[#232322]"
+          >
+            <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.8">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" strokeLinecap="round" />
+            </svg>
+            {user && (
+              <span aria-hidden="true" className="absolute top-1 right-1 w-2 h-2 rounded-full bg-[#232322]" />
+            )}
+          </Link>
 
           <Link
             href={`/${locale}/shop/cart`}
@@ -101,6 +127,7 @@ export function Header({ locale, navLabels }: HeaderProps) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label="Toggle Menu"
             aria-expanded={mobileOpen}
+            aria-controls="mobile-navigation"
             className="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-full hover:bg-[#ecece8] text-[#232322]"
           >
             <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2">

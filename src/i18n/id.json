@@ -6,7 +6,8 @@
     "space": "Our Space",
     "shop": "Shop",
     "contact": "Contact",
-    "cart": "Keranjang"
+    "cart": "Keranjang",
+    "account": "Akun"
   },
   "hero": {
     "eyebrow": "Uncommonly Made ◆ Uncommon Good",
@@ -90,7 +91,15 @@
     "surcharge": "Biaya Layanan",
     "total": "Total Pembayaran",
     "confirmPay": "Confirm & Pay",
-    "emptyCart": "Keranjang belanja Anda masih kosong."
+    "emptyCart": "Keranjang belanja Anda masih kosong.",
+    "fullName": "Nama Lengkap",
+    "phone": "Nomor Telepon (+62)",
+    "address": "Alamat Lengkap",
+    "city": "Kota",
+    "postalCode": "Kode Pos",
+    "loading": "Memeriksa sesi login…",
+    "processing": "Memproses…",
+    "orderFailed": "Pesanan gagal disimpan. Coba lagi."
   },
   "contact": {
     "eyebrow": "Contact & Wholesale",
@@ -105,5 +114,32 @@
     "locations": "Lokasi Cabang",
     "contact": "Kontak & Jam Buka",
     "rights": "© 2026 BEST BATCH. Hak cipta dilindungi."
+  },
+  "auth": {
+    "eyebrow": "Akun BEST BATCH",
+    "titleLogin": "Masuk ke akun Anda",
+    "titleRegister": "Buat akun baru",
+    "subtitle": "Keranjang, alamat pengiriman, dan riwayat pesanan tersimpan di akun Anda.",
+    "tabLogin": "Masuk",
+    "tabRegister": "Daftar",
+    "fullName": "Nama Lengkap",
+    "email": "Email",
+    "password": "Kata Sandi (min. 6 karakter)",
+    "submitLogin": "Masuk",
+    "submitRegister": "Daftar",
+    "processing": "Memproses…",
+    "checkEmail": "Akun dibuat. Cek email Anda untuk konfirmasi, lalu masuk.",
+    "genericError": "Terjadi kesalahan. Coba lagi."
+  },
+  "account": {
+    "eyebrow": "Akun",
+    "title": "Akun Saya",
+    "signedInAs": "Masuk sebagai",
+    "logout": "Keluar",
+    "orders": "Riwayat Pesanan",
+    "noOrders": "Belum ada pesanan.",
+    "loading": "Memuat…",
+    "loadFailed": "Gagal memuat riwayat pesanan.",
+    "total": "Total"
   }
 }

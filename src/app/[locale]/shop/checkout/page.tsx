@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import {
   findProductById,
@@ -8,6 +8,8 @@ import {
   shippingOptions,
 } from "@/data/products";
 import { useCart } from "@/hooks/useCart";
+import { useAuth } from "@/hooks/useAuth";
+import { getSupabase } from "@/lib/supabase";
 import { calculateCheckoutTotals, calculateSurcharge } from "@/lib/cart";
 import { formatCurrency } from "@/lib/currency";
 import { getDictionary } from "@/lib/utils";
@@ -18,7 +20,20 @@ import { Modal } from "@/components/ui/Modal";
  * Halaman Checkout (`/shop/checkout`):
  * Mempertahankan logika kalkulasi pengiriman + surcharge pembayaran + modal konfirmasi demo
  * dari file `bestbatch.html` dengan tipe data TypeScript.
+ * Wajib login (tamu dialihkan ke `/login?next=...`); alamat diisi otomatis dari tabel `profiles`,
+ * pesanan disimpan ke tabel `orders`. Pembayaran tetap demo.
  */
+
+const SHIPPING_FIELDS = [
+  { name: "full_name", type: "text", autoComplete: "name", wide: false },
+  { name: "phone", type: "tel", autoComplete: "tel", wide: false },
+  { name: "address", type: "text", autoComplete: "street-address", wide: true },
+  { name: "city", type: "text", autoComplete: "address-level2", wide: false },
+  { name: "postal_code", type: "text", autoComplete: "postal-code", wide: false },
+] as const;
+
+type ShippingForm = Record<(typeof SHIPPING_FIELDS)[number]["name"], string>;
+const EMPTY_SHIPPING: ShippingForm = { full_name: "", phone: "", address: "", city: "", postal_code: "" };
 export default function CheckoutPage() {
   const params = useParams<{ locale: string }>();
   const router = useRouter();
@@ -29,12 +44,68 @@ export default function CheckoutPage() {
   const [shippingId, setShippingId] = useState(shippingOptions[0].id);
   const [paymentId, setPaymentId] = useState(paymentOptions[0].id);
   const [orderNumber, setOrderNumber] = useState<string | null>(null);
+  const { user, loading } = useAuth();
+  const [shippingForm, setShippingForm] = useState<ShippingForm>(EMPTY_SHIPPING);
+  const [submitting, setSubmitting] = useState(false);
+  const [orderError, setOrderError] = useState(false);
 
   const totals = calculateCheckoutTotals(items, shippingId, paymentId);
+  const placeholders: ShippingForm = {
+    full_name: dict.checkout.fullName,
+    phone: dict.checkout.phone,
+    address: dict.checkout.address,
+    city: dict.checkout.city,
+    postal_code: dict.checkout.postalCode,
+  };
 
-  const handleConfirmPay = (e: React.FormEvent) => {
+  // Tamu wajib login dulu; setelah login, isi otomatis alamat dari profil terakhir.
+  useEffect(() => {
+    if (loading) return;
+    if (!user) {
+      router.replace(`/${locale}/login?next=/${locale}/shop/checkout`);
+      return;
+    }
+    getSupabase()
+      .from("profiles")
+      .select("full_name, phone, address, city, postal_code")
+      .eq("id", user.id)
+      .maybeSingle()
+      .then(({ data }) => {
+        setShippingForm({
+          full_name: data?.full_name || (user.user_metadata?.full_name as string) || "",
+          phone: data?.phone || "",
+          address: data?.address || "",
+          city: data?.city || "",
+          postal_code: data?.postal_code || "",
+        });
+      });
+  }, [user, loading, locale, router]);
+
+  const handleConfirmPay = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!user) return;
+    setSubmitting(true);
+    setOrderError(false);
     const generated = "BATCH #" + Math.floor(100000 + Math.random() * 899999);
+    const supabase = getSupabase();
+    // shortcut: total dihitung di klien karena pembayaran masih demo; pindahkan ke RPC/Edge Function saat payment gateway asli dipasang.
+    const { error } = await supabase.from("orders").insert({
+      order_number: generated,
+      items,
+      shipping_id: shippingId,
+      payment_id: paymentId,
+      ...totals,
+      shipping_address: shippingForm,
+    });
+    if (error) {
+      setOrderError(true);
+      setSubmitting(false);
+      return;
+    }
+    await supabase
+      .from("profiles")
+      .upsert({ id: user.id, ...shippingForm, updated_at: new Date().toISOString() });
+    setSubmitting(false);
     setOrderNumber(generated);
   };
 
@@ -61,7 +132,9 @@ export default function CheckoutPage() {
       </header>
 
       <section className="py-14 max-w-[1220px] mx-auto px-5 md:px-12">
-        {items.length === 0 ? (
+        {loading || !user ? (
+          <p className="text-sm text-[#8b8c8e]">{dict.checkout.loading}</p>
+        ) : items.length === 0 ? (
           <div className="p-12 border border-[#232322]/15 text-center">
             <p className="text-sm text-[#3a3a38]">{dict.checkout.emptyCart}</p>
           </div>
@@ -77,36 +150,21 @@ export default function CheckoutPage() {
                   {dict.checkout.shippingInfo}
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <input
-                    type="text"
-                    required
-                    placeholder="Nama Lengkap"
-                    className="px-3.5 py-3 border border-[#d8d6d0] rounded-[3px] text-sm"
-                  />
-                  <input
-                    type="tel"
-                    required
-                    placeholder="Nomor Telepon (+62)"
-                    className="px-3.5 py-3 border border-[#d8d6d0] rounded-[3px] text-sm"
-                  />
-                  <input
-                    type="text"
-                    required
-                    placeholder="Alamat Lengkap"
-                    className="sm:col-span-2 px-3.5 py-3 border border-[#d8d6d0] rounded-[3px] text-sm"
-                  />
-                  <input
-                    type="text"
-                    required
-                    placeholder="Kota"
-                    className="px-3.5 py-3 border border-[#d8d6d0] rounded-[3px] text-sm"
-                  />
-                  <input
-                    type="text"
-                    required
-                    placeholder="Kode Pos"
-                    className="px-3.5 py-3 border border-[#d8d6d0] rounded-[3px] text-sm"
-                  />
+                  {SHIPPING_FIELDS.map((field) => (
+                    <input
+                      key={field.name}
+                      type={field.type}
+                      required
+                      autoComplete={field.autoComplete}
+                      aria-label={placeholders[field.name]}
+                      placeholder={placeholders[field.name]}
+                      value={shippingForm[field.name]}
+                      onChange={(e) =>
+                        setShippingForm((prev) => ({ ...prev, [field.name]: e.target.value }))
+                      }
+                      className={`${field.wide ? "sm:col-span-2 " : ""}px-3.5 py-3 border border-[#d8d6d0] rounded-[3px] text-sm`}
+                    />
+                  ))}
                 </div>
               </div>
 
@@ -234,8 +292,13 @@ export default function CheckoutPage() {
                 </div>
               </div>
 
-              <Button type="submit" fullWidth className="mt-6">
-                {dict.checkout.confirmPay}
+              {orderError && (
+                <p role="alert" className="mt-4 text-sm text-[#232322] border border-[#232322] p-3">
+                  {dict.checkout.orderFailed}
+                </p>
+              )}
+              <Button type="submit" fullWidth className="mt-6" disabled={submitting}>
+                {submitting ? dict.checkout.processing : dict.checkout.confirmPay}
               </Button>
             </aside>
           </form>

@@ -5,3 +5,5 @@ out/
 .env*.local
 .DS_Store
 trash/
+CLAUDE.md
+graphify-out/

@@ -5,6 +5,7 @@ import { ProductPreview } from "@/components/home/ProductPreview";
 import { OurSpace } from "@/components/home/OurSpace";
 import { Reviews } from "@/components/home/Reviews";
 import { ReservationForm } from "@/components/reservation/ReservationForm";
+import { HomeScrollFx } from "@/components/home/HomeScrollFx";
 
 /**
  * Halaman Utama (Homepage) BEST BATCH yang menyusun seluruh 8 section secara berurutan:
@@ -21,7 +22,7 @@ export default async function HomePage({
   const dict = getDictionary(activeLocale);
 
   return (
-    <>
+    <HomeScrollFx>
       <Hero locale={activeLocale} dict={dict.hero} />
       <OurStory locale={activeLocale} dict={dict.story} />
       <ProductPreview locale={activeLocale} dict={dict.products} />
@@ -32,6 +33,6 @@ export default async function HomePage({
         </div>
       </section>
       <Reviews locale={activeLocale} dict={dict.shopReviews} />
-    </>
+    </HomeScrollFx>
   );
 }

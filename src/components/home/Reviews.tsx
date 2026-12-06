@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { branches, initialReviews } from "@/data/branches";
-import { products } from "@/data/products";
+import { getProducts } from "@/lib/products";
 import { formatCurrency } from "@/lib/currency";
 
 interface ReviewsProps {
@@ -19,8 +19,8 @@ interface ReviewsProps {
  * Section 07 — Shop Highlights & Customer Reviews pada Homepage.
  * Digunakan oleh: src/app/[locale]/page.tsx
  */
-export function Reviews({ locale, dict }: ReviewsProps) {
-  const bestSellers = products
+export async function Reviews({ locale, dict }: ReviewsProps) {
+  const bestSellers = (await getProducts())
     .filter((p) => p.isBestSeller && p.purchaseType === "ecommerce")
     .slice(0, 3);
 
@@ -54,7 +54,7 @@ export function Reviews({ locale, dict }: ReviewsProps) {
                 className="p-6 border border-[#232322]/15 bg-[#f6f5f2] hover:bg-white transition-colors flex flex-col justify-between"
               >
                 <div>
-                  <span className="stamp stamp--ghost text-[10px]">{item.stamp}</span>
+                  <span className="stamp stamp--ghost text-[10px]">{item.stamp[locale]}</span>
                   <h3 className="mt-4 text-lg font-bold text-[#232322]">{item.name}</h3>
                   <p className="mt-1.5 text-sm text-[#3a3a38]">{item.description[locale]}</p>
                 </div>

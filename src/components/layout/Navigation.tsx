@@ -78,7 +78,7 @@ export function Navigation({
 
   return (
     <div ref={scope} className="contents">
-      <nav className="hidden md:flex md:items-center md:gap-1" aria-label="Main navigation">
+      <nav className="hidden md:flex md:items-center md:gap-1" aria-label={labels.mainNav}>
         {links(false)}
       </nav>
 
@@ -93,7 +93,7 @@ export function Navigation({
       <nav
         data-drawer
         id="mobile-navigation"
-        aria-label="Mobile navigation"
+        aria-label={labels.mobileNav}
         aria-hidden={!mobileOpen}
         inert={!mobileOpen}
         className="invisible opacity-0 fixed inset-x-0 top-[76px] z-50 flex flex-col bg-white text-[#232322] px-6 py-4 pb-8 border-t border-b border-[#232322]/15 shadow-2xl max-h-[calc(100dvh-76px)] overflow-y-auto md:hidden"

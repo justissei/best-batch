@@ -1,25 +1,27 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import { findProductById } from "@/data/products";
 import { formatCurrency } from "@/lib/currency";
 import { getDictionary } from "@/lib/utils";
 import { getSupabase } from "@/lib/supabase";
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/Button";
 import { CartItem } from "@/types/product";
+import { useProducts } from "@/components/products/ProductsProvider";
 
 interface OrderRow {
   id: string;
   order_number: string;
-  items: CartItem[];
+  items: (CartItem & { name?: string })[];
   total: number;
   created_at: string;
 }
 
 /**
- * Halaman Akun (`/account`): info akun, riwayat pesanan dari tabel `orders`, dan tombol keluar.
+ * Halaman Akun (`/account`): info akun, riwayat pesanan dari tabel `orders`, tombol keluar,
+ * dan tautan Dashboard Admin bila akun terdaftar di tabel `admins`.
  * Tamu dialihkan ke `/login?next=/<locale>/account`.
  */
 export default function AccountPage() {
@@ -28,9 +30,11 @@ export default function AccountPage() {
   const locale: "id" | "en" = params?.locale === "en" ? "en" : "id";
   const dict = getDictionary(locale).account;
   const { user, loading } = useAuth();
+  const products = useProducts();
 
   const [orders, setOrders] = useState<OrderRow[] | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
+  const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {
     if (loading) return;
@@ -39,8 +43,12 @@ export default function AccountPage() {
       return;
     }
     getSupabase()
+      .rpc("is_admin")
+      .then(({ data }) => setIsAdmin(data === true));
+    getSupabase()
       .from("orders")
       .select("id, order_number, items, total, created_at")
+      .eq("user_id", user.id) // admin bisa membaca semua pesanan lewat RLS; riwayat ini hanya milik sendiri
       .order("created_at", { ascending: false })
       .then(({ data, error }) => {
         if (error) setLoadFailed(true);
@@ -73,9 +81,19 @@ export default function AccountPage() {
             )}
           </div>
           {user && (
-            <Button type="button" variant="ghost" onClick={handleLogout}>
-              {dict.logout}
-            </Button>
+            <div className="flex flex-wrap gap-3">
+              {isAdmin && (
+                <Link
+                  href={`/${locale}/admin`}
+                  className="inline-flex items-center justify-center font-mono-code text-xs tracking-[0.1em] uppercase px-7 py-3.5 border border-[#232322] bg-[#232322] text-white rounded-[3px] hover:bg-white hover:text-[#232322] transition-colors"
+                >
+                  {dict.adminDashboard} →
+                </Link>
+              )}
+              <Button type="button" variant="ghost" onClick={handleLogout}>
+                {dict.logout}
+              </Button>
+            </div>
           )}
         </div>
       </header>
@@ -104,7 +122,7 @@ export default function AccountPage() {
                   </div>
                   <div className="text-sm text-[#3a3a38] mt-2">
                     {order.items
-                      .map((i) => `${findProductById(i.productId)?.name ?? i.productId} ×${i.quantity}`)
+                      .map((i) => `${i.name ?? products.find((p) => p.id === i.productId)?.name ?? i.productId} ×${i.quantity}`)
                       .join(", ")}
                   </div>
                 </div>

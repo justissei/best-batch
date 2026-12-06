@@ -2,53 +2,50 @@
 
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { findProductById } from "@/data/products";
 import { useCart } from "@/hooks/useCart";
 import { formatCurrency } from "@/lib/currency";
-import { Button } from "@/components/ui/Button";
+import { getDictionary } from "@/lib/utils";
+import { useProducts } from "@/components/products/ProductsProvider";
 
 /**
  * Halaman Keranjang Belanja (`/shop/cart`) untuk mengatur kuantitas item
- * sebelum melanjutkan ke halaman Checkout.
+ * (dibatasi sisa stok) sebelum melanjutkan ke halaman Checkout.
  */
 export default function CartPage() {
   const params = useParams<{ locale: string }>();
   const locale = params?.locale === "en" ? "en" : "id";
+  const dict = getDictionary(locale).cart;
+  const products = useProducts();
   const { items, subtotal, updateQuantity, removeItem } = useCart();
 
   return (
     <div className="pt-[76px]">
       <header className="py-14 bg-[#f6f5f2] border-b border-[#232322]/15">
         <div className="max-w-[1220px] mx-auto px-5 md:px-12">
-          <span className="stamp">Your Cart</span>
-          <h1 className="mt-4 text-3xl md:text-5xl font-bold text-[#232322]">
-            {locale === "id" ? "Keranjang Belanja" : "Shopping Cart"}
-          </h1>
+          <span className="stamp">{dict.stamp}</span>
+          <h1 className="mt-4 text-3xl md:text-5xl font-bold text-[#232322]">{dict.title}</h1>
         </div>
       </header>
 
       <section className="py-14 max-w-[900px] mx-auto px-5 md:px-12">
         {items.length === 0 ? (
           <div className="p-12 border border-[#232322]/15 text-center space-y-5">
-            <span className="stamp stamp--ghost">Empty Batch</span>
-            <p className="text-sm text-[#3a3a38]">
-              {locale === "id"
-                ? "Keranjang belanja Anda masih kosong."
-                : "Your cart is currently empty."}
-            </p>
+            <span className="stamp stamp--ghost">{dict.emptyStamp}</span>
+            <p className="text-sm text-[#3a3a38]">{dict.empty}</p>
             <Link
               href={`/${locale}/shop`}
               className="inline-block font-mono-code text-xs uppercase tracking-widest px-6 py-3.5 bg-[#232322] text-white rounded-[3px]"
             >
-              Browse Shop
+              {dict.browse}
             </Link>
           </div>
         ) : (
           <div className="space-y-8">
             <div className="divide-y divide-[#232322]/15 border-y border-[#232322]/15">
               {items.map((item) => {
-                const product = findProductById(item.productId);
+                const product = products.find((p) => p.id === item.productId);
                 if (!product) return null;
+                const overStock = item.quantity > product.stock;
 
                 return (
                   <div
@@ -56,12 +53,15 @@ export default function CartPage() {
                     className="py-5 flex flex-wrap items-center justify-between gap-4"
                   >
                     <div>
-                      <h3 className="font-bold text-base text-[#232322]">
-                        {product.name}
-                      </h3>
+                      <h3 className="font-bold text-base text-[#232322]">{product.name}</h3>
                       <p className="font-mono-code text-xs text-[#8b8c8e]">
-                        {product.unit} · {formatCurrency(product.price)}
+                        {product.unit[locale]} · {formatCurrency(product.price)}
                       </p>
+                      {overStock && (
+                        <p role="alert" className="mt-1 font-mono-code text-xs text-[#232322]">
+                          {dict.maxStock.replace("{n}", String(product.stock))}
+                        </p>
+                      )}
                     </div>
 
                     <div className="flex items-center gap-5">
@@ -70,18 +70,17 @@ export default function CartPage() {
                           type="button"
                           onClick={() => updateQuantity(item.productId, -1)}
                           className="w-8 h-8 font-mono-code"
-                          aria-label="Decrease quantity"
+                          aria-label={dict.decrease}
                         >
                           –
                         </button>
-                        <span className="px-3 font-mono-code text-xs">
-                          {item.quantity}
-                        </span>
+                        <span className="px-3 font-mono-code text-xs">{item.quantity}</span>
                         <button
                           type="button"
                           onClick={() => updateQuantity(item.productId, 1)}
-                          className="w-8 h-8 font-mono-code"
-                          aria-label="Increase quantity"
+                          disabled={item.quantity >= product.stock}
+                          className="w-8 h-8 font-mono-code disabled:opacity-30"
+                          aria-label={dict.increase}
                         >
                           +
                         </button>
@@ -96,7 +95,7 @@ export default function CartPage() {
                         onClick={() => removeItem(item.productId)}
                         className="font-mono-code text-[11px] uppercase text-[#8b8c8e] hover:text-[#232322]"
                       >
-                        Remove
+                        {dict.remove}
                       </button>
                     </div>
                   </div>
@@ -107,17 +106,18 @@ export default function CartPage() {
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4 bg-[#f6f5f2] p-6 border border-[#232322]/15">
               <div>
                 <span className="font-mono-code text-xs uppercase text-[#8b8c8e]">
-                  Subtotal
+                  {dict.subtotal}
                 </span>
                 <div className="font-mono-code text-2xl font-bold text-[#232322]">
                   {formatCurrency(subtotal)}
                 </div>
               </div>
 
-              <Link href={`/${locale}/shop/checkout`}>
-                <Button type="button">
-                  {locale === "id" ? "Lanjut ke Checkout →" : "Proceed to Checkout →"}
-                </Button>
+              <Link
+                href={`/${locale}/shop/checkout`}
+                className="inline-flex items-center justify-center font-mono-code text-xs tracking-[0.1em] uppercase px-7 py-3.5 border border-[#232322] bg-[#232322] text-white rounded-[3px] hover:bg-white hover:text-[#232322] transition-colors"
+              >
+                {dict.checkout}
               </Link>
             </div>
           </div>

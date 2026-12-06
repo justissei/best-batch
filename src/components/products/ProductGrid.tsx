@@ -1,23 +1,15 @@
 "use client";
 
 import React, { useState } from "react";
-import { products } from "@/data/products";
+import { dictionaries } from "@/lib/utils";
 import { ProductCategory } from "@/types/product";
 import { ProductCard } from "./ProductCard";
 import { ProductFilter } from "./ProductFilter";
+import { useProducts } from "./ProductsProvider";
 
 interface ProductGridProps {
   locale: "id" | "en";
-  dict: {
-    tabs: Record<string, string>;
-    actions: {
-      inStore: string;
-      whatsapp: string;
-      ecommerce: string;
-    };
-    availableAt: string;
-    selectBranchFirst: string;
-  };
+  dict: (typeof dictionaries)["id"]["products"];
   onlyEcommerce?: boolean;
   limit?: number;
 }
@@ -32,6 +24,7 @@ export function ProductGrid({
   onlyEcommerce = false,
   limit,
 }: ProductGridProps) {
+  const products = useProducts();
   const [activeCategory, setActiveCategory] = useState<"all" | ProductCategory>("all");
 
   const filtered = products.filter((item) => {

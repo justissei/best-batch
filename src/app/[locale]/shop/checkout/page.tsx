@@ -2,11 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
-import {
-  findProductById,
-  paymentOptions,
-  shippingOptions,
-} from "@/data/products";
+import { paymentOptions, shippingOptions } from "@/data/products";
 import { useCart } from "@/hooks/useCart";
 import { useAuth } from "@/hooks/useAuth";
 import { getSupabase } from "@/lib/supabase";
@@ -15,13 +11,14 @@ import { formatCurrency } from "@/lib/currency";
 import { getDictionary } from "@/lib/utils";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
+import { useProducts } from "@/components/products/ProductsProvider";
 
 /**
  * Halaman Checkout (`/shop/checkout`):
  * Mempertahankan logika kalkulasi pengiriman + surcharge pembayaran + modal konfirmasi demo
  * dari file `bestbatch.html` dengan tipe data TypeScript.
  * Wajib login (tamu dialihkan ke `/login?next=...`); alamat diisi otomatis dari tabel `profiles`,
- * pesanan disimpan ke tabel `orders`. Pembayaran tetap demo.
+ * pesanan dibuat lewat RPC `place_order` (cek & kurangi stok, harga dari database). Pembayaran tetap demo.
  */
 
 const SHIPPING_FIELDS = [
@@ -41,15 +38,16 @@ export default function CheckoutPage() {
   const dict = getDictionary(locale);
 
   const { items, clearCart } = useCart();
+  const products = useProducts();
   const [shippingId, setShippingId] = useState(shippingOptions[0].id);
   const [paymentId, setPaymentId] = useState(paymentOptions[0].id);
   const [orderNumber, setOrderNumber] = useState<string | null>(null);
   const { user, loading } = useAuth();
   const [shippingForm, setShippingForm] = useState<ShippingForm>(EMPTY_SHIPPING);
   const [submitting, setSubmitting] = useState(false);
-  const [orderError, setOrderError] = useState(false);
+  const [orderError, setOrderError] = useState<string | null>(null);
 
-  const totals = calculateCheckoutTotals(items, shippingId, paymentId);
+  const totals = calculateCheckoutTotals(items, products, shippingId, paymentId);
   const placeholders: ShippingForm = {
     full_name: dict.checkout.fullName,
     phone: dict.checkout.phone,
@@ -85,20 +83,24 @@ export default function CheckoutPage() {
     e.preventDefault();
     if (!user) return;
     setSubmitting(true);
-    setOrderError(false);
+    setOrderError(null);
     const generated = "BATCH #" + Math.floor(100000 + Math.random() * 899999);
     const supabase = getSupabase();
-    // shortcut: total dihitung di klien karena pembayaran masih demo; pindahkan ke RPC/Edge Function saat payment gateway asli dipasang.
-    const { error } = await supabase.from("orders").insert({
-      order_number: generated,
-      items,
-      shipping_id: shippingId,
-      payment_id: paymentId,
-      ...totals,
-      shipping_address: shippingForm,
+    const { error } = await supabase.rpc("place_order", {
+      p_order_number: generated,
+      p_items: items,
+      p_shipping_id: shippingId,
+      p_payment_id: paymentId,
+      p_shipping: totals.shipping,
+      p_surcharge: totals.surcharge,
+      p_shipping_address: shippingForm,
     });
     if (error) {
-      setOrderError(true);
+      const outOfStockId = error.message.match(/OUT_OF_STOCK:(\S+)/)?.[1];
+      const name = products.find((p) => p.id === outOfStockId)?.name;
+      setOrderError(
+        outOfStockId ? dict.checkout.outOfStock.replace("{name}", name ?? outOfStockId) : dict.checkout.orderFailed
+      );
       setSubmitting(false);
       return;
     }
@@ -113,6 +115,7 @@ export default function CheckoutPage() {
     clearCart();
     setOrderNumber(null);
     router.push(`/${locale}/shop`);
+    router.refresh(); // muat ulang katalog dari server agar sisa stok terbaru tampil
   };
 
   return (
@@ -249,7 +252,7 @@ export default function CheckoutPage() {
               </h2>
               <div className="divide-y divide-[#232322]/10 border-b border-[#232322]/15 pb-3 mb-4">
                 {items.map((item) => {
-                  const p = findProductById(item.productId);
+                  const p = products.find((x) => x.id === item.productId);
                   if (!p) return null;
                   return (
                     <div
@@ -294,7 +297,7 @@ export default function CheckoutPage() {
 
               {orderError && (
                 <p role="alert" className="mt-4 text-sm text-[#232322] border border-[#232322] p-3">
-                  {dict.checkout.orderFailed}
+                  {orderError}
                 </p>
               )}
               <Button type="submit" fullWidth className="mt-6" disabled={submitting}>
@@ -308,13 +311,12 @@ export default function CheckoutPage() {
       <Modal
         isOpen={Boolean(orderNumber)}
         onClose={handleFinishOrder}
-        title="Payment Successful"
+        title={dict.checkout.successTitle}
+        closeLabel={dict.checkout.close}
       >
         <div className="text-center space-y-4">
           <h3 className="text-xl font-bold">
-            {locale === "id"
-              ? "Terima kasih — pesanan Anda dikonfirmasi."
-              : "Thanks — your batch is confirmed."}
+            {dict.checkout.thanks}
           </h3>
           <div className="font-mono-code text-lg font-bold border border-dashed border-[#8b8c8e] py-3 px-5 inline-block">
             {orderNumber}
@@ -323,7 +325,7 @@ export default function CheckoutPage() {
             Total: {formatCurrency(totals.total)}
           </p>
           <Button type="button" fullWidth onClick={handleFinishOrder}>
-            Continue Shopping
+            {dict.checkout.continueShopping}
           </Button>
         </div>
       </Modal>

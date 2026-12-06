@@ -9,19 +9,24 @@ export type PurchaseType = "ecommerce" | "whatsapp" | "in-store";
 
 export type ProductIconType = "cup" | "pastry" | "tool" | "bag";
 
+export interface LocalizedText {
+  id: string;
+  en: string;
+}
+
 export interface Product {
   id: string;
   name: string;
   category: ProductCategory;
-  description: {
-    id: string;
-    en: string;
-  };
-  unit: string;
+  description: LocalizedText;
+  unit: LocalizedText;
   price: number;
-  stamp: string;
+  /** Sisa stok; 0 = habis (tombol beli dinonaktifkan). */
+  stock: number;
+  stamp: LocalizedText;
   icon: ProductIconType;
-  image: string;
+  /** URL foto (Supabase Storage) atau null = tampilkan ikon kategori. */
+  image: string | null;
   purchaseType: PurchaseType;
   availableBranches: string[];
   isActive: boolean;

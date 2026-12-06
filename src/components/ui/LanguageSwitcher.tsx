@@ -28,7 +28,7 @@ export function LanguageSwitcher({ currentLocale }: LanguageSwitcherProps) {
   return (
     <div
       className="inline-flex items-center gap-1.5 font-mono-code text-xs tracking-wider uppercase"
-      aria-label="Language switcher"
+      aria-label={currentLocale === "id" ? "Pilih bahasa" : "Language switcher"}
     >
       <Link
         href={buildLocalePath("en")}

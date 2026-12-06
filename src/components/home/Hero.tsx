@@ -9,6 +9,8 @@ interface HeroProps {
     subtitle: string;
     ctaPrimary: string;
     ctaSecondary: string;
+    stamp: string;
+    caption: string;
   };
 }
 
@@ -76,7 +78,7 @@ export function Hero({ locale, dict }: HeroProps) {
 
         {/* Kolom Kanan: Hero Visual Frame */}
         <div data-hero-visual className="relative aspect-[4/3] bg-white/80 border border-[#232322]/15 p-8 flex flex-col items-center justify-center text-center shadow-sm">
-          <span className="stamp mb-5">Small-Batch Roastery &amp; Bakery</span>
+          <span className="stamp mb-5">{dict.stamp}</span>
           <div className="flex items-center gap-6 text-[#3a3a38]">
             <svg viewBox="0 0 64 64" className="w-16 h-16" fill="none" stroke="currentColor" strokeWidth="1.8">
               <path d="M14 24h30v16a12 12 0 0 1-12 12H26a12 12 0 0 1-12-12V24Z" strokeLinecap="round" strokeLinejoin="round" />
@@ -91,7 +93,7 @@ export function Hero({ locale, dict }: HeroProps) {
             </svg>
           </div>
           <p className="mt-5 font-mono-code text-xs tracking-[0.14em] uppercase text-[#8b8c8e]">
-            Coffee &amp; Artisan Pastry · Jakarta &amp; PIK 2
+            {dict.caption}
           </p>
         </div>
       </div>

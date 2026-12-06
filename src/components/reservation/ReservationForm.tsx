@@ -19,6 +19,10 @@ interface ReservationFormProps {
     notesLabel: string;
     submitButton: string;
     branchGuardNote: string;
+    namePlaceholder: string;
+    notesPlaceholder: string;
+    branchRequired: string;
+    guests: Record<string, string>;
   };
 }
 
@@ -40,7 +44,7 @@ export function ReservationForm({ dict }: ReservationFormProps) {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedBranch) {
-      setErrorMsg("Silakan pilih salah satu cabang tujuan terlebih dahulu.");
+      setErrorMsg(dict.branchRequired);
       return;
     }
     setErrorMsg("");
@@ -98,7 +102,7 @@ export function ReservationForm({ dict }: ReservationFormProps) {
               required
               value={customerName}
               onChange={(e) => setCustomerName(e.target.value)}
-              placeholder="Nama lengkap"
+              placeholder={dict.namePlaceholder}
               className="w-full px-3.5 py-3 border border-[#d8d6d0] bg-white rounded-[3px] text-sm focus:border-[#232322] focus:outline-none"
             />
           </div>
@@ -112,11 +116,11 @@ export function ReservationForm({ dict }: ReservationFormProps) {
               onChange={(e) => setGuests(e.target.value)}
               className="w-full px-3.5 py-3 border border-[#d8d6d0] bg-white rounded-[3px] text-sm focus:border-[#232322] focus:outline-none"
             >
-              <option value="1">1 Orang</option>
-              <option value="2">2 Orang</option>
-              <option value="3-4">3 – 4 Orang</option>
-              <option value="5-8">5 – 8 Orang</option>
-              <option value="8+">Lebih dari 8 Orang</option>
+              {Object.entries(dict.guests).map(([value, label]) => (
+                <option key={value} value={value}>
+                  {label}
+                </option>
+              ))}
             </select>
           </div>
 
@@ -154,7 +158,7 @@ export function ReservationForm({ dict }: ReservationFormProps) {
               rows={2}
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              placeholder="Contoh: Area indoor / outdoor, baby chair, dsb."
+              placeholder={dict.notesPlaceholder}
               className="w-full px-3.5 py-3 border border-[#d8d6d0] bg-white rounded-[3px] text-sm focus:border-[#232322] focus:outline-none"
             />
           </div>

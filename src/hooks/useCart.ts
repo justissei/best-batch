@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { getCartSubtotal, getCartTotalQuantity } from "@/lib/cart";
 import { getSupabase } from "@/lib/supabase";
 import { useAuth } from "@/hooks/useAuth";
+import { useProducts } from "@/components/products/ProductsProvider";
 import { CartItem } from "@/types/product";
 
 const CART_STORAGE_KEY = "bestbatch_cart_items";
@@ -85,6 +86,7 @@ async function syncAccountCart(userId: string) {
 export function useCart() {
   const [items, setItems] = useState<CartItem[]>([]);
   const { user, loading } = useAuth();
+  const products = useProducts();
   const userId = user?.id ?? null;
 
   useEffect(() => {
@@ -140,7 +142,7 @@ export function useCart() {
   return {
     items,
     totalQuantity: getCartTotalQuantity(items),
-    subtotal: getCartSubtotal(items),
+    subtotal: getCartSubtotal(items, products),
     addItem,
     updateQuantity,
     removeItem,

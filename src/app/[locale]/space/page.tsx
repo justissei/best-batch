@@ -1,5 +1,6 @@
 import { branches } from "@/data/branches";
 import { getDictionary } from "@/lib/utils";
+import { getProducts } from "@/lib/products";
 import { BranchDetails } from "@/components/branches/BranchDetails";
 import { ReservationForm } from "@/components/reservation/ReservationForm";
 
@@ -15,6 +16,7 @@ export default async function SpacePage({
   const { locale } = await params;
   const activeLocale: "id" | "en" = locale === "en" ? "en" : "id";
   const dict = getDictionary(activeLocale);
+  const products = await getProducts();
 
   return (
     <div className="pt-[76px]">
@@ -37,6 +39,7 @@ export default async function SpacePage({
           <BranchDetails
             key={branch.id}
             branch={branch}
+            products={products}
             locale={activeLocale}
             index={index}
             dict={dict.space}

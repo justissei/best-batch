@@ -13,6 +13,7 @@ interface OurStoryProps {
     quoteAuthor: string;
     journalTitle: string;
     readMore: string;
+    noteLabel: string;
   };
 }
 
@@ -88,7 +89,7 @@ export function OurStory({ locale, dict }: OurStoryProps) {
                 className="p-5 border border-[#232322]/15 hover:bg-[#f6f5f2] transition-colors"
               >
                 <span className="font-mono-code text-[10px] uppercase tracking-widest text-[#8b8c8e]">
-                  Roast &amp; Bake Note
+                  {dict.noteLabel}
                 </span>
                 <p className="mt-2 font-semibold text-sm text-[#232322] leading-snug">
                   {locale === "id" ? note.titleId : note.titleEn}

@@ -1,9 +1,10 @@
-import { products } from "@/data/products";
 import { buildBranchContactUrl } from "@/lib/whatsapp";
 import { Branch } from "@/types/branch";
+import { Product } from "@/types/product";
 
 interface BranchDetailsProps {
   branch: Branch;
+  products: Product[];
   locale: "id" | "en";
   index: number;
   dict: {
@@ -21,6 +22,7 @@ interface BranchDetailsProps {
  */
 export function BranchDetails({
   branch,
+  products,
   locale,
   index,
   dict,

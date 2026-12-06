@@ -3,6 +3,8 @@ import { Inter, JetBrains_Mono, Oswald } from "next/font/google";
 import { getDictionary } from "@/lib/utils";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { ProductsProvider } from "@/components/products/ProductsProvider";
+import { getProducts } from "@/lib/products";
 import "@/styles/globals.css";
 
 const oswald = Oswald({
@@ -23,11 +25,17 @@ const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains",
 });
 
-export const metadata: Metadata = {
-  title: "BEST BATCH — Specialty Coffee & Artisan Pastry",
-  description:
-    "Small-batch specialty coffee roastery and artisan pastry in Aloha PIK 2, Golf Island PIK 2, and Sunter.",
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return {
+    title: "BEST BATCH — Specialty Coffee & Artisan Pastry",
+    description: getDictionary(locale === "en" ? "en" : "id").meta.description,
+  };
+}
 
 /**
  * Root Layout berbasis `[locale]` (default `id`, mendukung `en`).
@@ -43,6 +51,7 @@ export default async function LocaleLayout({
   const { locale } = await params;
   const activeLocale = locale === "en" ? "en" : "id";
   const dict = getDictionary(activeLocale);
+  const products = await getProducts();
 
   return (
     <html
@@ -50,9 +59,11 @@ export default async function LocaleLayout({
       className={`${oswald.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
       <body className="min-h-screen flex flex-col bg-white text-[#232322]">
-        <Header locale={activeLocale} navLabels={dict.nav} />
-        <main className="flex-1">{children}</main>
-        <Footer locale={activeLocale} dict={dict} />
+        <ProductsProvider products={products}>
+          <Header locale={activeLocale} navLabels={dict.nav} />
+          <main className="flex-1">{children}</main>
+          <Footer locale={activeLocale} dict={dict} />
+        </ProductsProvider>
       </body>
     </html>
   );

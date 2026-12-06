@@ -72,7 +72,7 @@ export function Footer({ locale, dict }: FooterProps) {
                   href={`/${locale}/reviews`}
                   className="hover:text-white transition-colors"
                 >
-                  Reviews
+                  {dict.nav.reviews}
                 </Link>
               </li>
             </ul>
@@ -114,7 +114,7 @@ export function Footer({ locale, dict }: FooterProps) {
               <li>hello@bestbatch.co.id</li>
               <li>PIK 2 &amp; Sunter, Jakarta</li>
               <li className="pt-1 font-mono-code text-xs text-[#a9aaab]">
-                Daily: 07.00 – 21.00 / 22.00 WIB
+                {dict.footer.hours}
               </li>
             </ul>
           </div>

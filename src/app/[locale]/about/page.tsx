@@ -14,48 +14,7 @@ export default async function AboutPage({
   const activeLocale: "id" | "en" = locale === "en" ? "en" : "id";
   const dict = getDictionary(activeLocale);
 
-  const pillars = [
-    {
-      title:
-        activeLocale === "id"
-          ? "Tidak Ada yang Dibuat Mendahului Waktunya"
-          : "Nothing Made Ahead Of Its Time",
-      desc:
-        activeLocale === "id"
-          ? "Kopi disangrai sesuai pesanan dan pastry dipanggang pada pagi hari penjualan."
-          : "Coffee is roasted to order and pastry is baked the morning it's sold.",
-    },
-    {
-      title:
-        activeLocale === "id"
-          ? "Cukup Kecil Untuk Dicicipi"
-          : "Small Enough To Still Taste Everything",
-      desc:
-        activeLocale === "id"
-          ? "Setiap batch dibatasi maksimal 12kg sehingga setiap hasil selalu diuji rasa."
-          : "Every batch is capped at 12kg so someone still tastes it before it reaches you.",
-    },
-    {
-      title:
-        activeLocale === "id"
-          ? "Presisi di Atas Improvisasi"
-          : "Precision Over Improvisation",
-      desc:
-        activeLocale === "id"
-          ? "Kurva sangrai dan lipatan laminasi dicatat dan diulang dengan standar ketat."
-          : "Roast curves and lamination folds are logged and repeated, never eyeballed.",
-    },
-    {
-      title:
-        activeLocale === "id"
-          ? "Kopi dan Pastry Dirancang Bersamaan"
-          : "Coffee And Pastry, Designed Together",
-      desc:
-        activeLocale === "id"
-          ? "Setiap resep pastry dikembangkan untuk berpasangan dengan karakter seduhan kopi kami."
-          : "Every pastry on the counter is built against a specific cup.",
-    },
-  ];
+  const pillars = dict.about.pillars;
 
   return (
     <div className="pt-[76px]">
@@ -101,22 +60,20 @@ export default async function AboutPage({
 
         <div className="p-10 bg-[#232322] text-white text-center">
           <h2 className="text-2xl md:text-4xl font-bold">
-            {activeLocale === "id"
-              ? "Kunjungi Cabang Terdekat Kami"
-              : "Visit Your Nearest BEST/BATCH"}
+            {dict.about.visitTitle}
           </h2>
           <div className="mt-6 flex flex-wrap justify-center gap-4">
             <Link
               href={`/${activeLocale}/space`}
               className="font-mono-code text-xs uppercase tracking-widest px-6 py-3.5 bg-white text-[#232322] rounded-[3px]"
             >
-              Our Space
+              {dict.nav.space}
             </Link>
             <Link
               href={`/${activeLocale}/products`}
               className="font-mono-code text-xs uppercase tracking-widest px-6 py-3.5 border border-white text-white rounded-[3px]"
             >
-              Our Products
+              {dict.nav.products}
             </Link>
           </div>
         </div>

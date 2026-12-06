@@ -1,20 +1,9 @@
+import { dictionaries } from "@/lib/utils";
 import { ProductGrid } from "@/components/products/ProductGrid";
 
 interface ProductPreviewProps {
   locale: "id" | "en";
-  dict: {
-    eyebrow: string;
-    title: string;
-    subtitle: string;
-    tabs: Record<string, string>;
-    actions: {
-      inStore: string;
-      whatsapp: string;
-      ecommerce: string;
-    };
-    availableAt: string;
-    selectBranchFirst: string;
-  };
+  dict: (typeof dictionaries)["id"]["products"];
 }
 
 /**

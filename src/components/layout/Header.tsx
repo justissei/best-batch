@@ -38,7 +38,8 @@ export function Header({ locale, navLabels }: HeaderProps) {
   useGSAP(() => {
     ScrollTrigger.create({
       start: 24,
-      end: "max",
+      // Bukan "max": Header tidak dibuat ulang saat pindah halaman, jadi "max" halaman lama akan basi.
+      end: 1e9,
       onToggle: (self) => setScrolled(self.isActive),
     });
   });
@@ -65,14 +66,14 @@ export function Header({ locale, navLabels }: HeaderProps) {
           href={`/${locale}`}
           onClick={() => setMobileOpen(false)}
           className="flex items-center"
-          aria-label="BEST BATCH Home"
+          aria-label={navLabels.homeLabel}
         >
-          <span className="font-display font-bold text-lg tracking-[0.04em] uppercase text-[#232322]">
-            BEST
-            <span className="inline-block mx-[1px] -skew-x-12 text-[#8b8c8e]">
-              \
+          <span className="flex flex-col font-display font-bold text-lg leading-[0.95] tracking-[0.04em] uppercase text-[#232322]">
+            <span>
+              BEST
+              <span className="inline-block ml-[1px] -skew-x-12 text-[#8b8c8e]">\</span>
             </span>
-            BATCH
+            <em className="italic">BATCH</em>
           </span>
         </Link>
 
@@ -125,7 +126,7 @@ export function Header({ locale, navLabels }: HeaderProps) {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            aria-label="Toggle Menu"
+            aria-label={navLabels.toggleMenu}
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation"
             className="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-full hover:bg-[#ecece8] text-[#232322]"

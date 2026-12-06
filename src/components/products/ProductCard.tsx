@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { branches } from "@/data/branches";
 import { useBranch } from "@/hooks/useBranch";
 import { useCart } from "@/hooks/useCart";
@@ -11,19 +12,12 @@ import { Product, ProductIconType } from "@/types/product";
 import { BranchSelector } from "@/components/branches/BranchSelector";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
+import { dictionaries } from "@/lib/utils";
 
 interface ProductCardProps {
   product: Product;
   locale: "id" | "en";
-  dict: {
-    actions: {
-      inStore: string;
-      whatsapp: string;
-      ecommerce: string;
-    };
-    availableAt: string;
-    selectBranchFirst: string;
-  };
+  dict: (typeof dictionaries)["id"]["products"];
 }
 
 /**
@@ -73,12 +67,13 @@ function ProductIcon({ type }: { type: ProductIconType }) {
  *   dan 3 jenis aksi sesuai `purchaseType`:
  *   1. `in-store` (Coffee Menu) -> View Details / Visit Store (`/space`)
  *   2. `whatsapp` (Pastries) -> Membuka modal pemilihan cabang wajib sebelum WhatsApp
- *   3. `ecommerce` (Coffee Beans & Merch) -> Add to Cart langsung
+ *   3. `ecommerce` (Coffee Beans & Merch) -> Add to Cart langsung (dibatasi sisa stok)
+ * - Stok 0 → label "Stok Habis" dan tombol aksi dinonaktifkan.
  *
  * Digunakan oleh: ProductGrid, ProductPreview
  */
 export function ProductCard({ product, locale, dict }: ProductCardProps) {
-  const { addItem } = useCart();
+  const { addItem, items } = useCart();
   const { selectedBranchId, selectedBranch, selectBranch } = useBranch();
   const [waModalOpen, setWaModalOpen] = useState(false);
   const [addedFeedback, setAddedFeedback] = useState(false);
@@ -87,7 +82,12 @@ export function ProductCard({ product, locale, dict }: ProductCardProps) {
     .filter((b) => product.availableBranches.includes(b.id))
     .map((b) => b.name);
 
+  const soldOut = product.stock <= 0;
+  const inCart = items.find((i) => i.productId === product.id)?.quantity ?? 0;
+  const reachedStock = inCart >= product.stock;
+
   const handleAddToCart = () => {
+    if (reachedStock) return;
     addItem(product.id, 1);
     setAddedFeedback(true);
     setTimeout(() => setAddedFeedback(false), 1200);
@@ -104,11 +104,25 @@ export function ProductCard({ product, locale, dict }: ProductCardProps) {
     <>
       <article className="bg-white p-6 flex flex-col justify-between transition-colors hover:bg-[#f6f5f2] border border-[#232322]/15">
         <div>
-          <div className="flex items-start justify-between gap-2 mb-4">
-            <div className="w-14 h-14 rounded-full bg-[#ecece8] flex items-center justify-center text-[#3a3a38]">
-              <ProductIcon type={product.icon} />
+          {product.image && (
+            <div className="relative aspect-[4/3] -mx-6 -mt-6 mb-5 bg-[#ecece8] overflow-hidden">
+              <Image
+                src={product.image}
+                alt={product.name}
+                fill
+                sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                className="object-cover"
+              />
             </div>
-            <span className="stamp stamp--ghost text-[10px]">{product.stamp}</span>
+          )}
+          <div className="flex items-start justify-between gap-2 mb-4">
+            {!product.image && (
+              <div className="w-14 h-14 rounded-full bg-[#ecece8] flex items-center justify-center text-[#3a3a38]">
+                <ProductIcon type={product.icon} />
+              </div>
+            )}
+            <span className="stamp stamp--ghost text-[10px]">{product.stamp[locale]}</span>
+            {soldOut && <span className="stamp text-[10px]">{dict.soldOut}</span>}
           </div>
 
           <h3 className="text-lg font-bold text-[#232322]">{product.name}</h3>
@@ -116,7 +130,10 @@ export function ProductCard({ product, locale, dict }: ProductCardProps) {
             {product.description[locale]}
           </p>
           <p className="mt-2.5 font-mono-code text-[11px] uppercase tracking-wider text-[#8b8c8e]">
-            {product.unit}
+            {product.unit[locale]}
+            {!soldOut && product.purchaseType === "ecommerce" && product.stock <= 10 && (
+              <> · {dict.stockLeft.replace("{n}", String(product.stock))}</>
+            )}
           </p>
 
           {/* Indikator Branch Availability */}
@@ -158,6 +175,7 @@ export function ProductCard({ product, locale, dict }: ProductCardProps) {
               variant="ghost"
               fullWidth
               className="py-2.5 text-[11px]"
+              disabled={soldOut}
               onClick={() => setWaModalOpen(true)}
             >
               {dict.actions.whatsapp}
@@ -170,9 +188,10 @@ export function ProductCard({ product, locale, dict }: ProductCardProps) {
               variant="primary"
               fullWidth
               className="py-2.5 text-[11px]"
+              disabled={soldOut || reachedStock}
               onClick={handleAddToCart}
             >
-              {addedFeedback ? "✓ Added" : dict.actions.ecommerce}
+              {soldOut ? dict.soldOut : addedFeedback ? dict.added : dict.actions.ecommerce}
             </Button>
           )}
         </div>
@@ -183,16 +202,18 @@ export function ProductCard({ product, locale, dict }: ProductCardProps) {
         isOpen={waModalOpen}
         onClose={() => setWaModalOpen(false)}
         title={product.name}
+        closeLabel={dict.close}
       >
         <div className="space-y-5">
           <p className="text-sm text-[#3a3a38]">{dict.selectBranchFirst}</p>
           <BranchSelector
             selectedBranchId={selectedBranchId}
             onSelectBranch={selectBranch}
+            label={dict.branchLabel}
           />
           {selectedBranch && !product.availableBranches.includes(selectedBranch.id) && (
             <p className="font-mono-code text-xs text-amber-700 bg-amber-50 p-3 border border-amber-200">
-              Catatan: Produk ini tercatat tersedia utama di {availableBranchNames.join(", ")}. Staf cabang akan mengonfirmasi stok harian.
+              {dict.branchNote.replace("{branches}", availableBranchNames.join(", "))}
             </p>
           )}
           <Button
@@ -203,7 +224,7 @@ export function ProductCard({ product, locale, dict }: ProductCardProps) {
           >
             {selectedBranch
               ? `WhatsApp ${selectedBranch.name} →`
-              : "Pilih Cabang Terlebih Dahulu"}
+              : dict.selectBranchButton}
           </Button>
         </div>
       </Modal>

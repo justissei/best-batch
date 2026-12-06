@@ -7,14 +7,21 @@
     "shop": "Shop",
     "contact": "Contact",
     "cart": "Cart",
-    "account": "Account"
+    "account": "Account",
+    "reviews": "Reviews",
+    "homeLabel": "BEST BATCH Home",
+    "toggleMenu": "Toggle menu",
+    "mainNav": "Main navigation",
+    "mobileNav": "Mobile navigation"
   },
   "hero": {
     "eyebrow": "Uncommonly Made ◆ Uncommon Good",
     "title": "Coffee Roastery and Artisan Pastry",
     "subtitle": "Crafted daily by hand. Freshly roasted small-batch specialty coffee and artisan pastries straight from our oven.",
     "ctaPrimary": "Explore Menu",
-    "ctaSecondary": "Discover Our Story"
+    "ctaSecondary": "Discover Our Story",
+    "stamp": "Small-Batch Roastery & Bakery",
+    "caption": "Coffee & Artisan Pastry · Jakarta & PIK 2"
   },
   "story": {
     "eyebrow": "Our Story & Journal",
@@ -26,7 +33,8 @@
     "quote": "“We built BEST BATCH around a simple rule: if we can't stand behind a batch, we don't sell it.”",
     "quoteAuthor": "— BEST BATCH Roastery & Bakery Team",
     "journalTitle": "Notes From The Roast Log & Bake Sheet",
-    "readMore": "Read Full Story"
+    "readMore": "Read Full Story",
+    "noteLabel": "Roast & Bake Note"
   },
   "products": {
     "eyebrow": "Our Products",
@@ -45,7 +53,14 @@
       "ecommerce": "Add to Cart"
     },
     "availableAt": "Available at:",
-    "selectBranchFirst": "Select your target branch before ordering via WhatsApp:"
+    "selectBranchFirst": "Select your target branch before ordering via WhatsApp:",
+    "soldOut": "Sold Out",
+    "stockLeft": "{n} left",
+    "added": "✓ Added",
+    "branchLabel": "Select Your Branch",
+    "branchNote": "Note: this product is mainly available at {branches}. Branch staff will confirm today's stock.",
+    "selectBranchButton": "Select a Branch First",
+    "close": "Close"
   },
   "space": {
     "eyebrow": "Our Space",
@@ -68,7 +83,17 @@
     "guestsLabel": "Number of Guests",
     "notesLabel": "Additional Notes (Optional)",
     "submitButton": "Continue to Branch WhatsApp",
-    "branchGuardNote": "Verify the selected branch above before launching WhatsApp."
+    "branchGuardNote": "Verify the selected branch above before launching WhatsApp.",
+    "namePlaceholder": "Full name",
+    "notesPlaceholder": "E.g. indoor / outdoor seating, baby chair, etc.",
+    "branchRequired": "Please select a branch first.",
+    "guests": {
+      "1": "1 Guest",
+      "2": "2 Guests",
+      "3-4": "3 – 4 Guests",
+      "5-8": "5 – 8 Guests",
+      "8+": "More than 8 Guests"
+    }
   },
   "shopReviews": {
     "shopEyebrow": "Online Store",
@@ -99,21 +124,44 @@
     "postalCode": "Postal Code",
     "loading": "Checking your session…",
     "processing": "Processing…",
-    "orderFailed": "Your order could not be saved. Please try again."
+    "orderFailed": "Your order could not be saved. Please try again.",
+    "successTitle": "Payment Successful",
+    "thanks": "Thanks — your batch is confirmed.",
+    "continueShopping": "Continue Shopping",
+    "outOfStock": "Not enough stock for {name}. Please reduce the quantity in your cart.",
+    "close": "Close"
   },
   "contact": {
     "eyebrow": "Contact & Wholesale",
     "title": "Branch Inquiries & B2B Partnerships",
     "subtitle": "Select a branch for daily store questions, or apply for wholesale coffee and pastry supply for your café, hotel, or office.",
     "wholesaleTitle": "Wholesale & Partnerships",
-    "wholesaleDesc": "We supply cafés, hotels, and offices with small-batch coffee, daily pastries, and barista calibration."
+    "wholesaleDesc": "We supply cafés, hotels, and offices with small-batch coffee, daily pastries, and barista calibration.",
+    "directTitle": "Direct Branch WhatsApp",
+    "selectBranchLabel": "Select Branch Before Contacting",
+    "chatWhatsapp": "Chat on WhatsApp",
+    "b2bEyebrow": "B2B Supply",
+    "received": "Enquiry Received",
+    "sendAnother": "Send Another Enquiry",
+    "businessName": "Business / Café Name",
+    "businessTypes": {
+      "cafe": "Café",
+      "hotel": "Hotel",
+      "office": "Office",
+      "retail": "Retail"
+    },
+    "contactPerson": "Contact Person",
+    "whatsappNumber": "WhatsApp Number (+62)",
+    "needs": "Estimated monthly coffee (kg) or pastry needs...",
+    "submit": "Send Wholesale Enquiry"
   },
   "footer": {
     "tagline": "Specialty coffee, roasted small. Artisan pastry, baked daily. One counter, no shortcuts.",
     "navigation": "Navigation",
     "locations": "Our Locations",
     "contact": "Contact & Hours",
-    "rights": "© 2026 BEST BATCH. All rights reserved."
+    "rights": "© 2026 BEST BATCH. All rights reserved.",
+    "hours": "Daily: 07:00 – 21:00 / 22:00"
   },
   "auth": {
     "eyebrow": "BEST BATCH Account",
@@ -140,6 +188,137 @@
     "noOrders": "No orders yet.",
     "loading": "Loading…",
     "loadFailed": "Could not load your order history.",
-    "total": "Total"
+    "total": "Total",
+    "adminDashboard": "Admin Dashboard"
+  },
+  "about": {
+    "visitTitle": "Visit Your Nearest BEST/BATCH",
+    "pillars": [
+      {
+        "title": "Nothing Made Ahead Of Its Time",
+        "desc": "Coffee is roasted to order and pastry is baked the morning it's sold."
+      },
+      {
+        "title": "Small Enough To Still Taste Everything",
+        "desc": "Every batch is capped at 12kg so someone still tastes it before it reaches you."
+      },
+      {
+        "title": "Precision Over Improvisation",
+        "desc": "Roast curves and lamination folds are logged and repeated, never eyeballed."
+      },
+      {
+        "title": "Coffee And Pastry, Designed Together",
+        "desc": "Every pastry on the counter is built against a specific cup."
+      }
+    ]
+  },
+  "cart": {
+    "stamp": "Your Cart",
+    "title": "Shopping Cart",
+    "emptyStamp": "Empty Batch",
+    "empty": "Your cart is currently empty.",
+    "browse": "Browse Shop",
+    "decrease": "Decrease quantity",
+    "increase": "Increase quantity",
+    "remove": "Remove",
+    "subtotal": "Subtotal",
+    "checkout": "Proceed to Checkout →",
+    "maxStock": "Only {n} left — please reduce the quantity."
+  },
+  "admin": {
+    "eyebrow": "Admin Panel",
+    "title": "Admin Dashboard",
+    "tabSales": "Sales",
+    "tabProducts": "Products & Stock",
+    "checking": "Checking admin access…",
+    "deniedStamp": "Access Denied",
+    "denied": "This account does not have admin access. Ask the store owner to register it.",
+    "loading": "Loading data…",
+    "loadFailed": "Could not load data. Check your connection or the database schema.",
+    "period": "Period",
+    "lastDays": "{n} days",
+    "kpiRevenue": "Revenue",
+    "kpiOrders": "Orders",
+    "kpiItems": "Items Sold",
+    "kpiAverage": "Average Order",
+    "dailyRevenue": "Daily Revenue",
+    "max": "Peak",
+    "ordersUnit": "orders",
+    "showTable": "View as table",
+    "topProducts": "Best Sellers",
+    "noSales": "No sales in this period yet.",
+    "product": "Product",
+    "sold": "Sold",
+    "revenue": "Revenue",
+    "lowStock": "Low Stock",
+    "manageStock": "Manage stock",
+    "stockOk": "All online-store stock levels are healthy.",
+    "soldOut": "Sold out",
+    "stockLeft": "{n} left",
+    "recentOrders": "Recent Orders",
+    "order": "Order",
+    "date": "Date",
+    "customer": "Customer",
+    "total": "Total",
+    "productCount": "{n} products listed",
+    "addProduct": "Add Product",
+    "editProduct": "Edit Product",
+    "photo": "Photo",
+    "type": "Purchase Type",
+    "price": "Price",
+    "stock": "Stock",
+    "status": "Status",
+    "actions": "Actions",
+    "active": "Active",
+    "inactive": "Inactive",
+    "edit": "Edit",
+    "delete": "Delete",
+    "decreaseStock": "Decrease stock",
+    "increaseStock": "Increase stock",
+    "close": "Close",
+    "typeLabels": {
+      "in-store": "In Store",
+      "whatsapp": "WhatsApp",
+      "ecommerce": "Online Store"
+    },
+    "iconLabels": {
+      "cup": "Cup",
+      "pastry": "Pastry",
+      "tool": "Brewing Tool",
+      "bag": "Bag / Merchandise"
+    },
+    "fieldName": "Product Name",
+    "fieldId": "Product ID (lowercase, digits, -)",
+    "fieldCategory": "Category",
+    "fieldIcon": "Icon (when no photo)",
+    "fieldUnit": "Unit",
+    "fieldStamp": "Label",
+    "fieldDescription": "Description",
+    "fieldBranches": "Available at Branches",
+    "fieldActive": "Show on site",
+    "fieldBestSeller": "Best seller",
+    "fieldSortOrder": "Order",
+    "photoHint": "JPG, PNG, WebP or AVIF, max 5 MB. 4:3 ratio recommended.",
+    "removePhoto": "Remove photo",
+    "cancel": "Cancel",
+    "save": "Save",
+    "saving": "Saving…",
+    "created": "Product added.",
+    "updated": "Changes saved.",
+    "deleted": "Product deleted.",
+    "confirmDelete": "Delete \"{name}\"? This cannot be undone. Order history keeps the product name.",
+    "errId": "Product ID may only contain lowercase letters, digits and -.",
+    "errName": "Product name is required.",
+    "errPrice": "Price must be a whole number ≥ 0.",
+    "errStock": "Stock must be a whole number ≥ 0.",
+    "errBranches": "Select at least one branch.",
+    "errImage": "File must be an image of at most 5 MB.",
+    "errUpload": "Could not upload the photo.",
+    "errSave": "Could not save.",
+    "errDuplicate": "This product ID is already in use. Choose another.",
+    "errDelete": "Could not delete the product."
+  },
+  "meta": {
+    "description": "Small-batch specialty coffee roastery and artisan pastry in Aloha PIK 2, Golf Island PIK 2, and Sunter."
   }
 }

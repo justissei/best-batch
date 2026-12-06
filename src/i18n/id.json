@@ -1,64 +1,79 @@
 {
   "nav": {
-    "home": "Home",
-    "about": "About Us",
-    "products": "Our Products",
-    "space": "Our Space",
-    "shop": "Shop",
-    "contact": "Contact",
+    "home": "Beranda",
+    "about": "Tentang Kami",
+    "products": "Produk Kami",
+    "space": "Cabang Kami",
+    "shop": "Toko",
+    "contact": "Kontak",
     "cart": "Keranjang",
-    "account": "Akun"
+    "account": "Akun",
+    "reviews": "Ulasan",
+    "homeLabel": "Beranda BEST BATCH",
+    "toggleMenu": "Buka/tutup menu",
+    "mainNav": "Navigasi utama",
+    "mobileNav": "Navigasi seluler"
   },
   "hero": {
     "eyebrow": "Uncommonly Made ◆ Uncommon Good",
     "title": "Coffee Roastery and Artisan Pastry",
     "subtitle": "Dibuat setiap hari dengan tangan. Biji kopi yang baru disangrai dalam batch kecil dan pastry artisan segar dari oven.",
-    "ctaPrimary": "Explore Menu",
-    "ctaSecondary": "Discover Our Story"
+    "ctaPrimary": "Lihat Menu",
+    "ctaSecondary": "Kenali Kisah Kami",
+    "stamp": "Sangrai & Panggang dalam Batch Kecil",
+    "caption": "Kopi & Pastry Artisan · Jakarta & PIK 2"
   },
   "story": {
-    "eyebrow": "Our Story & Journal",
-    "title": "Crafting the Perfect Batch, Every Single Day.",
-    "roasteryTitle": "The Roastery",
+    "eyebrow": "Kisah & Jurnal Kami",
+    "title": "Meracik Batch Terbaik, Setiap Hari.",
+    "roasteryTitle": "Ruang Sangrai",
     "roasteryBody": "Kami menyangrai biji kopi spesialti dalam drum berkapasitas maksimal 12kg — cukup kecil agar setiap profil rasa dikalibrasi dengan presisi, bukan sekadar diperbanyak. Setiap kemasan dicap dengan nomor lot, tanggal sangrai, dan asal kebun.",
-    "bakeryTitle": "The Bakery",
+    "bakeryTitle": "Dapur Pastry",
     "bakeryBody": "Pastry kami dibuat dengan disiplin yang sama: adonan laminasi dilipat selama tiga hari, custard dimasak pada pagi hari penyajian, dan kue dipanggang sesuai kapasitas habis harian.",
     "quote": "“Kami membangun BEST BATCH dengan satu aturan sederhana: jika kami tidak bisa menjamin kualitas satu batch, kami tidak akan menjualnya.”",
     "quoteAuthor": "— Tim Roastery & Bakery BEST BATCH",
-    "journalTitle": "Catatan Roast Log & Bake Sheet",
-    "readMore": "Baca Kisah Lengkap"
+    "journalTitle": "Catatan Sangrai & Lembar Panggang",
+    "readMore": "Baca Kisah Lengkap",
+    "noteLabel": "Catatan Sangrai & Panggang"
   },
   "products": {
-    "eyebrow": "Our Products",
+    "eyebrow": "Produk Kami",
     "title": "Katalog Kopi, Pastry & Perlengkapan",
-    "subtitle": "Pilih kategori untuk melihat menu di gerai, pemesanan pastry via WhatsApp cabang, atau belanja biji kopi & merchandise secara online.",
+    "subtitle": "Pilih kategori untuk melihat menu di gerai, pemesanan pastry via WhatsApp cabang, atau belanja biji kopi & perlengkapan secara online.",
     "tabs": {
       "all": "Semua",
-      "coffee-menu": "Coffee Menu",
-      "coffee-beans": "Coffee Beans",
-      "pastry": "Pastries & Baked Goods",
-      "merch": "Merchandise"
+      "coffee-menu": "Menu Kopi",
+      "coffee-beans": "Biji Kopi",
+      "pastry": "Pastry & Kue",
+      "merch": "Perlengkapan & Suvenir"
     },
     "actions": {
-      "inStore": "View Details / Visit Store",
-      "whatsapp": "Order via WhatsApp",
-      "ecommerce": "Add to Cart"
+      "inStore": "Lihat Detail / Kunjungi Gerai",
+      "whatsapp": "Pesan via WhatsApp",
+      "ecommerce": "Tambah ke Keranjang"
     },
     "availableAt": "Tersedia di:",
-    "selectBranchFirst": "Pilih cabang tujuan sebelum memesan via WhatsApp:"
+    "selectBranchFirst": "Pilih cabang tujuan sebelum memesan via WhatsApp:",
+    "soldOut": "Stok Habis",
+    "stockLeft": "Sisa {n}",
+    "added": "✓ Ditambahkan",
+    "branchLabel": "Pilih Cabang Tujuan",
+    "branchNote": "Catatan: produk ini terutama tersedia di {branches}. Staf cabang akan mengonfirmasi stok harian.",
+    "selectBranchButton": "Pilih Cabang Terlebih Dahulu",
+    "close": "Tutup"
   },
   "space": {
-    "eyebrow": "Our Space",
-    "title": "Discover Your Nearest BEST/BATCH",
+    "eyebrow": "Cabang Kami",
+    "title": "Temukan BEST/BATCH Terdekat",
     "subtitle": "Tiga cabang kami di Jakarta Utara dan PIK 2 — masing-masing terhubung dengan catatan sangrai dan dapur pastry yang sama.",
-    "viewDetails": "View Details",
+    "viewDetails": "Lihat Detail",
     "openMaps": "Buka di Google Maps",
     "facilities": "Fasilitas Cabang",
     "reserveHere": "Reservasi di Cabang Ini",
     "selectBranchPrompt": "Pilih Cabang Tujuan Anda"
   },
   "reservation": {
-    "eyebrow": "Table Reservation",
+    "eyebrow": "Reservasi Meja",
     "title": "Reservasi Meja via WhatsApp",
     "subtitle": "Pilih cabang terlebih dahulu, lengkapi jadwal kunjungan, dan konfirmasi langsung bersama tim gerai kami di WhatsApp.",
     "branchLabel": "Cabang Tujuan (Wajib Dipilih)",
@@ -68,18 +83,28 @@
     "guestsLabel": "Jumlah Tamu",
     "notesLabel": "Catatan Tambahan (Opsional)",
     "submitButton": "Lanjutkan ke WhatsApp Cabang",
-    "branchGuardNote": "Pastikan cabang di atas sudah sesuai sebelum mengirim pesan WhatsApp."
+    "branchGuardNote": "Pastikan cabang di atas sudah sesuai sebelum mengirim pesan WhatsApp.",
+    "namePlaceholder": "Nama lengkap",
+    "notesPlaceholder": "Contoh: area dalam / luar ruang, kursi bayi, dsb.",
+    "branchRequired": "Silakan pilih salah satu cabang tujuan terlebih dahulu.",
+    "guests": {
+      "1": "1 Orang",
+      "2": "2 Orang",
+      "3-4": "3 – 4 Orang",
+      "5-8": "5 – 8 Orang",
+      "8+": "Lebih dari 8 Orang"
+    }
   },
   "shopReviews": {
-    "shopEyebrow": "Online Store",
-    "shopTitle": "Biji Kopi & Merchandise Pilihan",
-    "viewAllProducts": "View All Products",
-    "reviewsEyebrow": "Customer Reviews",
+    "shopEyebrow": "Toko Online",
+    "shopTitle": "Biji Kopi & Perlengkapan Pilihan",
+    "viewAllProducts": "Lihat Semua Produk",
+    "reviewsEyebrow": "Ulasan Pelanggan",
     "reviewsTitle": "Kata Mereka Tentang BEST/BATCH",
     "viewAllReviews": "Lihat Semua Ulasan"
   },
   "checkout": {
-    "eyebrow": "Checkout",
+    "eyebrow": "Selesaikan Pesanan",
     "title": "Pengiriman & Pembayaran",
     "subtitle": "Lengkapi alamat pengiriman dan pilih metode pembayaran — seluruh biaya dihitung transparan sebelum konfirmasi.",
     "shippingInfo": "Informasi Pengiriman",
@@ -90,7 +115,7 @@
     "shipping": "Ongkos Kirim",
     "surcharge": "Biaya Layanan",
     "total": "Total Pembayaran",
-    "confirmPay": "Confirm & Pay",
+    "confirmPay": "Konfirmasi & Bayar",
     "emptyCart": "Keranjang belanja Anda masih kosong.",
     "fullName": "Nama Lengkap",
     "phone": "Nomor Telepon (+62)",
@@ -99,21 +124,44 @@
     "postalCode": "Kode Pos",
     "loading": "Memeriksa sesi login…",
     "processing": "Memproses…",
-    "orderFailed": "Pesanan gagal disimpan. Coba lagi."
+    "orderFailed": "Pesanan gagal disimpan. Coba lagi.",
+    "successTitle": "Pembayaran Berhasil",
+    "thanks": "Terima kasih — pesanan Anda dikonfirmasi.",
+    "continueShopping": "Lanjut Belanja",
+    "outOfStock": "Stok {name} tidak mencukupi. Kurangi jumlahnya di keranjang.",
+    "close": "Tutup"
   },
   "contact": {
-    "eyebrow": "Contact & Wholesale",
+    "eyebrow": "Kontak & Grosir",
     "title": "Hubungi Cabang atau Kemitraan B2B",
     "subtitle": "Pilih cabang untuk pertanyaan operasional harian, atau ajukan kemitraan pasokan kopi & pastry untuk kafe, hotel, dan kantor Anda.",
-    "wholesaleTitle": "Wholesale & Partnerships",
-    "wholesaleDesc": "Kami memasok kafe, hotel, dan kantor dengan kopi small-batch dan pastry harian beserta pelatihan barista."
+    "wholesaleTitle": "Grosir & Kemitraan",
+    "wholesaleDesc": "Kami memasok kafe, hotel, dan kantor dengan kopi small-batch dan pastry harian beserta pelatihan barista.",
+    "directTitle": "Hubungi WhatsApp Cabang",
+    "selectBranchLabel": "Pilih Cabang Sebelum Menghubungi",
+    "chatWhatsapp": "Chat WhatsApp",
+    "b2bEyebrow": "Pasokan B2B",
+    "received": "Pengajuan Diterima",
+    "sendAnother": "Kirim Pengajuan Lain",
+    "businessName": "Nama Bisnis / Kafe",
+    "businessTypes": {
+      "cafe": "Kafe",
+      "hotel": "Hotel",
+      "office": "Kantor",
+      "retail": "Ritel"
+    },
+    "contactPerson": "Nama Penanggung Jawab",
+    "whatsappNumber": "Nomor WhatsApp (+62)",
+    "needs": "Estimasi kebutuhan biji kopi (kg/bulan) atau pastry...",
+    "submit": "Kirim Pengajuan Grosir"
   },
   "footer": {
-    "tagline": "Specialty coffee, roasted small. Artisan pastry, baked daily. One counter, no shortcuts.",
+    "tagline": "Kopi spesialti, disangrai dalam batch kecil. Pastry artisan, dipanggang setiap hari. Satu konter, tanpa jalan pintas.",
     "navigation": "Navigasi",
     "locations": "Lokasi Cabang",
     "contact": "Kontak & Jam Buka",
-    "rights": "© 2026 BEST BATCH. Hak cipta dilindungi."
+    "rights": "© 2026 BEST BATCH. Hak cipta dilindungi.",
+    "hours": "Setiap hari: 07.00 – 21.00 / 22.00 WIB"
   },
   "auth": {
     "eyebrow": "Akun BEST BATCH",
@@ -140,6 +188,137 @@
     "noOrders": "Belum ada pesanan.",
     "loading": "Memuat…",
     "loadFailed": "Gagal memuat riwayat pesanan.",
-    "total": "Total"
+    "total": "Total",
+    "adminDashboard": "Dashboard Admin"
+  },
+  "about": {
+    "visitTitle": "Kunjungi Cabang Terdekat Kami",
+    "pillars": [
+      {
+        "title": "Tidak Ada yang Dibuat Mendahului Waktunya",
+        "desc": "Kopi disangrai sesuai pesanan dan pastry dipanggang pada pagi hari penjualan."
+      },
+      {
+        "title": "Cukup Kecil Untuk Dicicipi",
+        "desc": "Setiap batch dibatasi maksimal 12kg sehingga setiap hasil selalu diuji rasa."
+      },
+      {
+        "title": "Presisi di Atas Improvisasi",
+        "desc": "Kurva sangrai dan lipatan laminasi dicatat dan diulang dengan standar ketat."
+      },
+      {
+        "title": "Kopi dan Pastry Dirancang Bersamaan",
+        "desc": "Setiap resep pastry dikembangkan untuk berpasangan dengan karakter seduhan kopi kami."
+      }
+    ]
+  },
+  "cart": {
+    "stamp": "Keranjang Anda",
+    "title": "Keranjang Belanja",
+    "emptyStamp": "Batch Kosong",
+    "empty": "Keranjang belanja Anda masih kosong.",
+    "browse": "Lihat Toko",
+    "decrease": "Kurangi jumlah",
+    "increase": "Tambah jumlah",
+    "remove": "Hapus",
+    "subtotal": "Subtotal",
+    "checkout": "Lanjut ke Pembayaran →",
+    "maxStock": "Stok tersisa {n} — kurangi jumlahnya."
+  },
+  "admin": {
+    "eyebrow": "Panel Admin",
+    "title": "Dashboard Admin",
+    "tabSales": "Penjualan",
+    "tabProducts": "Produk & Stok",
+    "checking": "Memeriksa akses admin…",
+    "deniedStamp": "Akses Ditolak",
+    "denied": "Akun ini tidak memiliki akses admin. Hubungi pemilik toko untuk didaftarkan.",
+    "loading": "Memuat data…",
+    "loadFailed": "Gagal memuat data. Periksa koneksi atau skema database.",
+    "period": "Periode",
+    "lastDays": "{n} hari",
+    "kpiRevenue": "Pendapatan",
+    "kpiOrders": "Pesanan",
+    "kpiItems": "Item Terjual",
+    "kpiAverage": "Rata-rata Pesanan",
+    "dailyRevenue": "Pendapatan Harian",
+    "max": "Tertinggi",
+    "ordersUnit": "pesanan",
+    "showTable": "Lihat sebagai tabel",
+    "topProducts": "Produk Terlaris",
+    "noSales": "Belum ada penjualan pada periode ini.",
+    "product": "Produk",
+    "sold": "Terjual",
+    "revenue": "Pendapatan",
+    "lowStock": "Stok Menipis",
+    "manageStock": "Kelola stok",
+    "stockOk": "Semua stok produk toko online aman.",
+    "soldOut": "Habis",
+    "stockLeft": "Sisa {n}",
+    "recentOrders": "Pesanan Terbaru",
+    "order": "Pesanan",
+    "date": "Tanggal",
+    "customer": "Pelanggan",
+    "total": "Total",
+    "productCount": "{n} produk terdaftar",
+    "addProduct": "Tambah Produk",
+    "editProduct": "Edit Produk",
+    "photo": "Foto",
+    "type": "Cara Beli",
+    "price": "Harga",
+    "stock": "Stok",
+    "status": "Status",
+    "actions": "Aksi",
+    "active": "Aktif",
+    "inactive": "Nonaktif",
+    "edit": "Edit",
+    "delete": "Hapus",
+    "decreaseStock": "Kurangi stok",
+    "increaseStock": "Tambah stok",
+    "close": "Tutup",
+    "typeLabels": {
+      "in-store": "Di Gerai",
+      "whatsapp": "WhatsApp",
+      "ecommerce": "Toko Online"
+    },
+    "iconLabels": {
+      "cup": "Cangkir",
+      "pastry": "Pastry",
+      "tool": "Alat Seduh",
+      "bag": "Tas / Suvenir"
+    },
+    "fieldName": "Nama Produk",
+    "fieldId": "ID Produk (huruf kecil, angka, tanda -)",
+    "fieldCategory": "Kategori",
+    "fieldIcon": "Ikon (bila tanpa foto)",
+    "fieldUnit": "Satuan",
+    "fieldStamp": "Label",
+    "fieldDescription": "Deskripsi",
+    "fieldBranches": "Tersedia di Cabang",
+    "fieldActive": "Tampilkan di situs",
+    "fieldBestSeller": "Produk terlaris",
+    "fieldSortOrder": "Urutan",
+    "photoHint": "JPG, PNG, WebP atau AVIF, maks. 5 MB. Rasio 4:3 disarankan.",
+    "removePhoto": "Hapus foto",
+    "cancel": "Batal",
+    "save": "Simpan",
+    "saving": "Menyimpan…",
+    "created": "Produk berhasil ditambahkan.",
+    "updated": "Perubahan tersimpan.",
+    "deleted": "Produk dihapus.",
+    "confirmDelete": "Hapus \"{name}\"? Tindakan ini tidak bisa dibatalkan. Riwayat pesanan tetap menyimpan nama produk.",
+    "errId": "ID produk hanya boleh berisi huruf kecil, angka, dan tanda -.",
+    "errName": "Nama produk wajib diisi.",
+    "errPrice": "Harga harus bilangan bulat ≥ 0.",
+    "errStock": "Stok harus bilangan bulat ≥ 0.",
+    "errBranches": "Pilih minimal satu cabang.",
+    "errImage": "File harus berupa gambar dengan ukuran maksimal 5 MB.",
+    "errUpload": "Gagal mengunggah foto.",
+    "errSave": "Gagal menyimpan.",
+    "errDuplicate": "ID produk sudah dipakai. Gunakan ID lain.",
+    "errDelete": "Gagal menghapus produk."
+  },
+  "meta": {
+    "description": "Kopi spesialti yang disangrai dalam batch kecil dan pastry artisan di Aloha PIK 2, Golf Island PIK 2, dan Sunter."
   }
 }

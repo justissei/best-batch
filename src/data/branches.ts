@@ -26,7 +26,7 @@ export const branches: Branch[] = [
       en: "Beachfront seating area with warm morning pastry batches.",
     },
     facilities: {
-      id: ["Outdoor Beachfront Seating", "Slow Bar Pour-Over", "Wi-Fi & Stopkontak", "Takeaway Counter"],
+      id: ["Tempat Duduk Tepi Pantai", "Slow Bar Seduh Manual", "Wi-Fi & Stopkontak", "Konter Bawa Pulang"],
       en: ["Outdoor Beachfront Seating", "Slow Bar Pour-Over", "Wi-Fi & Power Outlets", "Takeaway Counter"],
     },
     image: "/images/branches/aloha-pik-2.jpg",
@@ -48,7 +48,7 @@ export const branches: Branch[] = [
       en: "Our pastry kitchen closes 30 minutes before closing time.",
     },
     facilities: {
-      id: ["Artisan Bakery Showcase", "Indoor AC Dining", "Private Meeting Table", "Parking Area"],
+      id: ["Etalase Pastry Artisan", "Ruang Makan Ber-AC", "Meja Rapat Privat", "Area Parkir"],
       en: ["Artisan Bakery Showcase", "Indoor AC Dining", "Private Meeting Table", "Parking Area"],
     },
     image: "/images/branches/golf-island-pik-2.jpg",
@@ -66,11 +66,11 @@ export const branches: Branch[] = [
       en: ["Monday – Friday: 07:00 – 21:00", "Saturday – Sunday: 08:00 – 21:00"],
     },
     note: {
-      id: "Dilengkapi ruang sangrai (roastery viewing) dan retail bean wall.",
+      id: "Dilengkapi jendela pengamatan ruang sangrai dan dinding retail biji kopi.",
       en: "Features roastery viewing window and full retail bean wall.",
     },
     facilities: {
-      id: ["Roastery Viewing", "Full Retail Bean & Gear", "Indoor & Semi-Outdoor", "Free Wi-Fi"],
+      id: ["Jendela Ruang Sangrai", "Retail Biji Kopi & Perlengkapan", "Dalam Ruang & Semi-Terbuka", "Wi-Fi Gratis"],
       en: ["Roastery Viewing", "Full Retail Bean & Gear", "Indoor & Semi-Outdoor", "Free Wi-Fi"],
     },
     image: "/images/branches/sunter.jpg",

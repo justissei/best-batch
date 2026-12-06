@@ -9,7 +9,7 @@ import { getSupabase } from "@/lib/supabase";
  * Aksi masuk/daftar/keluar dipanggil langsung lewat `getSupabase().auth` di halaman terkait.
  * Digunakan oleh: src/hooks/useCart.ts, src/components/layout/Header.tsx,
  * src/app/[locale]/login/page.tsx, src/app/[locale]/account/page.tsx,
- * src/app/[locale]/shop/checkout/page.tsx
+ * src/app/[locale]/shop/checkout/page.tsx, src/components/layout/AdminShell.tsx
  */
 export function useAuth() {
   const [user, setUser] = useState<User | null>(null);

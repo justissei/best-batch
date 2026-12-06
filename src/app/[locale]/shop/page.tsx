@@ -24,7 +24,7 @@ export default async function ShopPage({
               {dict.shopReviews.shopEyebrow}
             </span>
             <h1 className="mt-3 text-4xl md:text-6xl font-bold text-[#232322]">
-              Shop
+              {dict.nav.shop}
             </h1>
           </div>
           <Link

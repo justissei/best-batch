@@ -46,19 +46,13 @@ export default function ContactPage() {
         {/* Bagian 1: Kontak WhatsApp Cabang Terpilih */}
         <section className="p-8 border border-[#232322]/15 bg-white space-y-6 max-w-3xl">
           <h2 className="text-2xl font-bold">
-            {locale === "id"
-              ? "Hubungi WhatsApp Cabang"
-              : "Direct Branch WhatsApp"}
+            {dict.contact.directTitle}
           </h2>
 
           <BranchSelector
             selectedBranchId={selectedBranchId}
             onSelectBranch={selectBranch}
-            label={
-              locale === "id"
-                ? "Pilih Cabang Sebelum Menghubungi"
-                : "Select Branch Before Contacting"
-            }
+            label={dict.contact.selectBranchLabel}
           />
 
           {selectedBranch && (
@@ -72,7 +66,7 @@ export default function ContactPage() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center font-mono-code text-xs uppercase tracking-widest px-5 py-3 bg-[#232322] text-white rounded-[3px]"
                 >
-                  Chat WhatsApp ({selectedBranch.whatsapp}) →
+                  {dict.contact.chatWhatsapp} ({selectedBranch.whatsapp}) →
                 </a>
                 <a
                   href={selectedBranch.mapsUrl}
@@ -90,7 +84,7 @@ export default function ContactPage() {
         {/* Bagian 2: Wholesale & B2B Partnerships */}
         <section className="p-8 bg-[#f6f5f2] border border-[#232322]/15 max-w-3xl">
           <span className="font-mono-code text-xs tracking-[0.14em] uppercase text-[#8b8c8e]">
-            B2B Supply
+            {dict.contact.b2bEyebrow}
           </span>
           <h2 className="mt-2 text-2xl md:text-3xl font-bold">
             {dict.contact.wholesaleTitle}
@@ -101,7 +95,7 @@ export default function ContactPage() {
 
           {wholesaleRef ? (
             <div className="mt-6 p-6 bg-white border border-[#232322]/15 text-center space-y-3">
-              <span className="stamp">Enquiry Received</span>
+              <span className="stamp">{dict.contact.received}</span>
               <div className="font-mono-code font-bold text-lg">
                 {wholesaleRef}
               </div>
@@ -110,7 +104,7 @@ export default function ContactPage() {
                 variant="ghost"
                 onClick={() => setWholesaleRef(null)}
               >
-                Kirim Pengajuan Lain
+                {dict.contact.sendAnother}
               </Button>
             </div>
           ) : (
@@ -119,34 +113,39 @@ export default function ContactPage() {
                 <input
                   type="text"
                   required
-                  placeholder="Nama Bisnis / Kafe"
+                  aria-label={dict.contact.businessName}
+                  placeholder={dict.contact.businessName}
                   className="px-3.5 py-3 border border-[#d8d6d0] bg-white rounded-[3px] text-sm"
                 />
                 <select className="px-3.5 py-3 border border-[#d8d6d0] bg-white rounded-[3px] text-sm">
-                  <option>Café</option>
-                  <option>Hotel</option>
-                  <option>Office</option>
-                  <option>Retail</option>
+                  {Object.entries(dict.contact.businessTypes).map(([value, label]) => (
+                    <option key={value} value={value}>
+                      {label}
+                    </option>
+                  ))}
                 </select>
                 <input
                   type="text"
                   required
-                  placeholder="Nama Penanggung Jawab"
+                  aria-label={dict.contact.contactPerson}
+                  placeholder={dict.contact.contactPerson}
                   className="px-3.5 py-3 border border-[#d8d6d0] bg-white rounded-[3px] text-sm"
                 />
                 <input
                   type="tel"
                   required
-                  placeholder="Nomor WhatsApp (+62)"
+                  aria-label={dict.contact.whatsappNumber}
+                  placeholder={dict.contact.whatsappNumber}
                   className="px-3.5 py-3 border border-[#d8d6d0] bg-white rounded-[3px] text-sm"
                 />
               </div>
               <textarea
                 rows={3}
-                placeholder="Estimasi kebutuhan biji kopi (kg/bulan) atau pastry..."
+                aria-label={dict.contact.needs}
+                placeholder={dict.contact.needs}
                 className="w-full px-3.5 py-3 border border-[#d8d6d0] bg-white rounded-[3px] text-sm"
               />
-              <Button type="submit">Send Wholesale Enquiry</Button>
+              <Button type="submit">{dict.contact.submit}</Button>
             </form>
           )}
         </section>

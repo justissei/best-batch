@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import gsap from "gsap";
@@ -8,6 +8,8 @@ import { useGSAP } from "@gsap/react";
 import { mainNavigation } from "@/data/navigation";
 import { cn } from "@/lib/utils";
 import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
+import { useAuth } from "@/hooks/useAuth";
+import { getSupabase } from "@/lib/supabase";
 
 gsap.registerPlugin(useGSAP);
 
@@ -21,7 +23,8 @@ interface NavigationProps {
 /**
  * Daftar tautan navigasi utama (Home, About Us, Our Products, Our Space, Shop, Contact)
  * lengkap dengan indikator rute aktif. Desktop: menu inline. Mobile: drawer putih solid
- * (beranimasi GSAP) berisi tautan dan pengalih bahasa.
+ * (beranimasi GSAP) berisi tautan dan pengalih bahasa. Tautan "Dashboard Admin" hanya muncul
+ * bila akun yang login terdaftar di tabel `admins` (RPC `is_admin`); akses tetap dijaga AdminShell + RLS.
  * Digunakan oleh: src/components/layout/Header.tsx
  */
 export function Navigation({
@@ -32,6 +35,24 @@ export function Navigation({
 }: NavigationProps) {
   const pathname = usePathname() || `/${locale}`;
   const scope = useRef<HTMLDivElement>(null);
+  const { user } = useAuth();
+  const [isAdmin, setIsAdmin] = useState(false);
+
+  useEffect(() => {
+    if (!user) {
+      setIsAdmin(false);
+      return;
+    }
+    let cancelled = false;
+    getSupabase()
+      .rpc("is_admin")
+      .then(({ data }) => {
+        if (!cancelled) setIsAdmin(data === true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [user]);
 
   const isActive = (itemHref: string) => {
     const fullPath = `/${locale}${itemHref}`;
@@ -57,8 +78,10 @@ export function Navigation({
     { dependencies: [mobileOpen], scope }
   );
 
+  const items: { key: string; href: string }[] = isAdmin ? [...mainNavigation, { key: "admin", href: "/admin" }] : mainNavigation;
+
   const links = (mobile: boolean) =>
-    mainNavigation.map((item) => (
+    items.map((item) => (
       <Link
         key={item.key}
         href={`/${locale}${item.href}`}

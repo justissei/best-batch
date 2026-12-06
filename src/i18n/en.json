@@ -12,7 +12,8 @@
     "homeLabel": "BEST BATCH Home",
     "toggleMenu": "Toggle menu",
     "mainNav": "Main navigation",
-    "mobileNav": "Mobile navigation"
+    "mobileNav": "Mobile navigation",
+    "admin": "Admin Dashboard"
   },
   "hero": {
     "eyebrow": "Uncommonly Made ◆ Uncommon Good",
@@ -38,7 +39,7 @@
   },
   "products": {
     "eyebrow": "Our Products",
-    "title": "Coffee, Pastry & Gear Catalogue",
+    "title": "Coffee, Pastry & Merchandise Catalogue",
     "subtitle": "Filter by category to explore our in-store bar menu, order fresh pastries via branch WhatsApp, or shop roasted beans and merchandise online.",
     "tabs": {
       "all": "All",

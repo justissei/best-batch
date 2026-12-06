@@ -70,8 +70,8 @@ export const branches: Branch[] = [
       en: "Features roastery viewing window and full retail bean wall.",
     },
     facilities: {
-      id: ["Jendela Ruang Sangrai", "Retail Biji Kopi & Perlengkapan", "Dalam Ruang & Semi-Terbuka", "Wi-Fi Gratis"],
-      en: ["Roastery Viewing", "Full Retail Bean & Gear", "Indoor & Semi-Outdoor", "Free Wi-Fi"],
+      id: ["Jendela Ruang Sangrai", "Retail Biji Kopi & Merchandise", "Dalam Ruang & Semi-Terbuka", "Wi-Fi Gratis"],
+      en: ["Roastery Viewing", "Full Retail Bean & Merchandise", "Indoor & Semi-Outdoor", "Free Wi-Fi"],
     },
     image: "/images/branches/sunter.jpg",
   },

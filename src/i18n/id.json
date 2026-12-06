@@ -12,7 +12,8 @@
     "homeLabel": "Beranda BEST BATCH",
     "toggleMenu": "Buka/tutup menu",
     "mainNav": "Navigasi utama",
-    "mobileNav": "Navigasi seluler"
+    "mobileNav": "Navigasi seluler",
+    "admin": "Dashboard Admin"
   },
   "hero": {
     "eyebrow": "Uncommonly Made ◆ Uncommon Good",
@@ -38,14 +39,14 @@
   },
   "products": {
     "eyebrow": "Produk Kami",
-    "title": "Katalog Kopi, Pastry & Perlengkapan",
-    "subtitle": "Pilih kategori untuk melihat menu di gerai, pemesanan pastry via WhatsApp cabang, atau belanja biji kopi & perlengkapan secara online.",
+    "title": "Katalog Kopi, Pastry & Merchandise",
+    "subtitle": "Pilih kategori untuk melihat menu di gerai, pemesanan pastry via WhatsApp cabang, atau belanja biji kopi & merchandise secara online.",
     "tabs": {
       "all": "Semua",
       "coffee-menu": "Menu Kopi",
       "coffee-beans": "Biji Kopi",
       "pastry": "Pastry & Kue",
-      "merch": "Perlengkapan & Suvenir"
+      "merch": "Merchandise"
     },
     "actions": {
       "inStore": "Lihat Detail / Kunjungi Gerai",
@@ -97,7 +98,7 @@
   },
   "shopReviews": {
     "shopEyebrow": "Toko Online",
-    "shopTitle": "Biji Kopi & Perlengkapan Pilihan",
+    "shopTitle": "Biji Kopi & Merchandise Pilihan",
     "viewAllProducts": "Lihat Semua Produk",
     "reviewsEyebrow": "Ulasan Pelanggan",
     "reviewsTitle": "Kata Mereka Tentang BEST/BATCH",

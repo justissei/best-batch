@@ -8,7 +8,8 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 
 /**
  * Tombol standar BEST BATCH dengan tipografi monospace uppercase dan transisi presisi.
- * Digunakan oleh: Hero, ReservationForm, ProductCard, CheckoutPage, Modal.
+ * Digunakan oleh: Hero, ReservationForm, ProductCard, CheckoutPage, Modal,
+ * halaman Pengaturan Akun, WriteReviewPage.
  */
 export function Button({
   variant = "primary",

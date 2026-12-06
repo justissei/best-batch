@@ -9,7 +9,7 @@ import { cn, getDictionary } from "@/lib/utils";
 
 interface AdminShellProps {
   locale: "id" | "en";
-  active: "sales" | "products";
+  active: "sales" | "products" | "reviews";
   children: React.ReactNode;
 }
 
@@ -19,7 +19,8 @@ interface AdminShellProps {
  * Konten (children) baru di-mount setelah lolos cek, sehingga query data admin tidak berjalan untuk tamu.
  * Keamanan sebenarnya tetap di RLS database; cek ini hanya untuk tampilan.
  *
- * Digunakan oleh: src/app/[locale]/admin/page.tsx, src/app/[locale]/admin/products/page.tsx
+ * Digunakan oleh: src/app/[locale]/admin/page.tsx, src/app/[locale]/admin/products/page.tsx,
+ * src/app/[locale]/admin/reviews/page.tsx
  */
 export function AdminShell({ locale, active, children }: AdminShellProps) {
   const dict = getDictionary(locale).admin;
@@ -30,7 +31,7 @@ export function AdminShell({ locale, active, children }: AdminShellProps) {
   useEffect(() => {
     if (loading) return;
     if (!user) {
-      const here = active === "sales" ? "admin" : "admin/products";
+      const here = active === "sales" ? "admin" : `admin/${active}`;
       router.replace(`/${locale}/login?next=/${locale}/${here}`);
       return;
     }
@@ -42,6 +43,7 @@ export function AdminShell({ locale, active, children }: AdminShellProps) {
   const tabs = [
     { key: "sales", href: `/${locale}/admin`, label: dict.tabSales },
     { key: "products", href: `/${locale}/admin/products`, label: dict.tabProducts },
+    { key: "reviews", href: `/${locale}/admin/reviews`, label: dict.tabReviews },
   ] as const;
 
   return (

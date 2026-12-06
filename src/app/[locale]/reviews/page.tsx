@@ -1,9 +1,11 @@
-import { branches, initialReviews } from "@/data/branches";
+import Link from "next/link";
+import { branches } from "@/data/branches";
+import { getReviews } from "@/lib/reviews";
 import { getDictionary } from "@/lib/utils";
 
 /**
  * Halaman Customer Reviews (`/reviews`) menampilkan seluruh testimoni pelanggan
- * beserta cabang yang dikunjungi.
+ * beserta cabang yang dikunjungi (dari Supabase + ulasan awal statis) dan tombol Tulis Ulasan.
  */
 export default async function ReviewsPage({
   params,
@@ -13,6 +15,7 @@ export default async function ReviewsPage({
   const { locale } = await params;
   const activeLocale: "id" | "en" = locale === "en" ? "en" : "id";
   const dict = getDictionary(activeLocale);
+  const reviews = await getReviews();
 
   return (
     <div className="pt-[76px]">
@@ -24,11 +27,17 @@ export default async function ReviewsPage({
           <h1 className="mt-3 text-4xl md:text-6xl font-bold text-[#232322]">
             {dict.shopReviews.reviewsTitle}
           </h1>
+          <Link
+            href={`/${activeLocale}/reviews/write`}
+            className="mt-8 inline-flex items-center justify-center font-mono-code text-xs tracking-[0.1em] uppercase px-7 py-3.5 border border-[#232322] bg-[#232322] text-white rounded-[3px] hover:bg-white hover:text-[#232322] transition-colors"
+          >
+            {dict.reviewWrite.writeButton} →
+          </Link>
         </div>
       </header>
 
       <section className="py-16 max-w-[1220px] mx-auto px-5 md:px-12 grid grid-cols-1 md:grid-cols-3 gap-6">
-        {initialReviews.map((rev) => {
+        {reviews.map((rev) => {
           const branchName =
             branches.find((b) => b.id === rev.branchId)?.name || "";
           return (

@@ -11,7 +11,8 @@ interface LanguageSwitcherProps {
 /**
  * Pengalih bahasa aktif antara Bahasa Indonesia (`id`) dan Bahasa Inggris (`en`)
  * dengan mempertahankan path halaman saat ini.
- * Digunakan oleh: src/components/layout/Header.tsx, src/components/layout/Navigation.tsx, src/components/layout/Footer.tsx
+ * Digunakan oleh: src/components/layout/Header.tsx, src/components/layout/Navigation.tsx, src/components/layout/Footer.tsx,
+ * src/app/[locale]/account/settings/page.tsx
  */
 export function LanguageSwitcher({ currentLocale }: LanguageSwitcherProps) {
   const pathname = usePathname() || "/id";

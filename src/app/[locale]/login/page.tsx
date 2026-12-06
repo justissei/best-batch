@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/Button";
 /**
  * Halaman Masuk / Daftar akun (Supabase Auth, email + kata sandi).
  * Mendukung `?next=/<locale>/...` untuk kembali ke halaman asal (mis. checkout) setelah login.
- * Mode "lupa kata sandi" mengirim email reset; tautannya membuka `/account/settings?recovery=1`.
+ * Mode "lupa kata sandi" mengirim email reset; tautannya membuka `/account/settings/password?recovery=1`.
  */
 export default function LoginPage() {
   const params = useParams<{ locale: string }>();
@@ -42,7 +42,7 @@ export default function LoginPage() {
       const auth = getSupabase().auth;
       if (mode === "forgot") {
         const { error } = await auth.resetPasswordForEmail(email, {
-          redirectTo: `${window.location.origin}/${locale}/account/settings?recovery=1`,
+          redirectTo: `${window.location.origin}/${locale}/account/settings/password?recovery=1`,
         });
         if (error) throw error;
         setStatus({ type: "info", msg: dict.resetSent });

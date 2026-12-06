@@ -8,7 +8,8 @@ let client: SupabaseClient | null = null;
  * Digunakan oleh: src/hooks/useAuth.ts, src/hooks/useCart.ts,
  * src/app/[locale]/account/page.tsx, src/app/[locale]/account/settings/page.tsx, src/app/[locale]/shop/checkout/page.tsx,
  * src/components/layout/AdminShell.tsx, src/components/layout/Navigation.tsx, src/app/[locale]/admin/page.tsx,
- * src/app/[locale]/admin/products/page.tsx
+ * src/app/[locale]/admin/products/page.tsx, src/app/[locale]/admin/reviews/page.tsx,
+ * semua halaman src/app/[locale]/account/settings/**, src/app/[locale]/reviews/write/page.tsx
  */
 export function getSupabase(): SupabaseClient {
   if (client) return client;

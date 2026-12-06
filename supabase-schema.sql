@@ -312,3 +312,114 @@ end;
 $$;
 revoke all on function public.set_primary_address(uuid) from public, anon;
 grant execute on function public.set_primary_address(uuid) to authenticated;
+
+-- ============================================================
+-- PROFIL LENGKAP (username, bio, jenis kelamin, tanggal lahir, foto)
+-- Nama tetap di auth user_metadata.full_name; kolom lama address/city/postal_code tidak dipakai lagi (diganti tabel addresses).
+-- ============================================================
+alter table public.profiles add column if not exists username text;
+alter table public.profiles add column if not exists bio text;
+alter table public.profiles add column if not exists gender text;
+alter table public.profiles add column if not exists birth_date date;
+alter table public.profiles add column if not exists avatar_url text;
+
+alter table public.profiles drop constraint if exists profiles_username_format;
+alter table public.profiles add constraint profiles_username_format check (username ~ '^[a-z0-9_.]{3,30}$');
+alter table public.profiles drop constraint if exists profiles_username_key;
+alter table public.profiles add constraint profiles_username_key unique (username);
+alter table public.profiles drop constraint if exists profiles_bio_length;
+alter table public.profiles add constraint profiles_bio_length check (length(bio) <= 160);
+alter table public.profiles drop constraint if exists profiles_gender_check;
+alter table public.profiles add constraint profiles_gender_check check (gender in ('male', 'female', 'other'));
+alter table public.profiles drop constraint if exists profiles_birth_date_check;
+alter table public.profiles add constraint profiles_birth_date_check check (birth_date between '1900-01-01' and current_date);
+alter table public.profiles drop constraint if exists profiles_phone_check;
+-- not valid: nomor lama yang formatnya berbeda tidak membuat skrip gagal; hanya data baru yang dicek.
+alter table public.profiles add constraint profiles_phone_check check (phone ~ '^\+?[0-9 -]{6,20}$') not valid;
+
+-- No. HP hanya bisa diisi sekali; perubahan berikutnya lewat CS (email).
+create or replace function public.profiles_phone_lock()
+returns trigger language plpgsql
+as $$
+begin
+  if coalesce(old.phone, '') <> '' and new.phone is distinct from old.phone then
+    raise exception 'PHONE_LOCKED';
+  end if;
+  return new;
+end;
+$$;
+drop trigger if exists profiles_phone_lock on public.profiles;
+create trigger profiles_phone_lock before update on public.profiles
+  for each row execute function public.profiles_phone_lock();
+
+-- Foto profil: baca publik, tulis hanya di folder milik sendiri (<user_id>/...).
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('avatars', 'avatars', true, 2097152, array['image/jpeg', 'image/png', 'image/webp'])
+on conflict (id) do nothing;
+
+drop policy if exists "avatars_own_insert" on storage.objects;
+create policy "avatars_own_insert" on storage.objects
+  for insert to authenticated with check (bucket_id = 'avatars' and (storage.foldername(name))[1] = auth.uid()::text);
+drop policy if exists "avatars_own_update" on storage.objects;
+create policy "avatars_own_update" on storage.objects
+  for update to authenticated using (bucket_id = 'avatars' and (storage.foldername(name))[1] = auth.uid()::text);
+-- Hapus/ganti file lewat API butuh policy SELECT (tanpa ini remove() diam-diam menghapus 0 file).
+drop policy if exists "avatars_own_select" on storage.objects;
+create policy "avatars_own_select" on storage.objects
+  for select to authenticated using (bucket_id = 'avatars' and (storage.foldername(name))[1] = auth.uid()::text);
+drop policy if exists "product_images_admin_select" on storage.objects;
+create policy "product_images_admin_select" on storage.objects
+  for select to authenticated using (bucket_id = 'product-images' and public.is_admin());
+drop policy if exists "avatars_own_delete" on storage.objects;
+create policy "avatars_own_delete" on storage.objects
+  for delete to authenticated using (bucket_id = 'avatars' and (storage.foldername(name))[1] = auth.uid()::text);
+
+-- ============================================================
+-- PERMINTAAN HAPUS AKUN (diproses manual oleh admin)
+-- Lihat permintaan:  select r.*, u.email from public.account_deletion_requests r join auth.users u on u.id = r.user_id where status = 'pending';
+-- Proses:            hapus user di Authentication → Users (data ikut terhapus), atau
+--                    update public.account_deletion_requests set status = 'rejected' where id = '...';
+-- ============================================================
+create table if not exists public.account_deletion_requests (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  reason text check (length(reason) <= 500),
+  status text not null default 'pending' check (status in ('pending', 'rejected')),
+  created_at timestamptz not null default now()
+);
+create unique index if not exists account_deletion_one_pending
+  on public.account_deletion_requests (user_id) where status = 'pending';
+
+alter table public.account_deletion_requests enable row level security;
+drop policy if exists "deletion_own_insert" on public.account_deletion_requests;
+create policy "deletion_own_insert" on public.account_deletion_requests
+  for insert to authenticated with check (auth.uid() = user_id and status = 'pending');
+drop policy if exists "deletion_select" on public.account_deletion_requests;
+create policy "deletion_select" on public.account_deletion_requests
+  for select using (auth.uid() = user_id or public.is_admin());
+grant select, insert on public.account_deletion_requests to authenticated;
+
+-- ============================================================
+-- ULASAN CABANG (wajib login, langsung tampil, admin bisa menghapus)
+-- ============================================================
+create table if not exists public.reviews (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  branch_id text not null check (branch_id in ('aloha', 'golf-island', 'sunter')),
+  rating integer not null check (rating between 1 and 5),
+  comment text not null check (length(comment) between 10 and 1000),
+  customer_name text not null check (length(customer_name) between 1 and 120),
+  created_at timestamptz not null default now()
+);
+alter table public.reviews enable row level security;
+drop policy if exists "reviews_public_read" on public.reviews;
+create policy "reviews_public_read" on public.reviews for select using (true);
+drop policy if exists "reviews_own_insert" on public.reviews;
+create policy "reviews_own_insert" on public.reviews
+  for insert to authenticated with check (auth.uid() = user_id);
+drop policy if exists "reviews_admin_delete" on public.reviews;
+create policy "reviews_admin_delete" on public.reviews for delete using (public.is_admin());
+-- Tanpa kolom user_id agar pengunjung tidak bisa memetakan ulasan ke akun.
+revoke select on public.reviews from anon, authenticated;
+grant select (id, branch_id, rating, comment, customer_name, created_at) on public.reviews to anon, authenticated;
+grant insert, delete on public.reviews to authenticated;

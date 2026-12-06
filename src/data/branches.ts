@@ -87,7 +87,7 @@ export function getBranchByIdOrSlug(identifier: string): Branch | undefined {
 
 /**
  * Data ulasan pelanggan awal (dapat dikelola admin / dihubungkan ke Google Reviews).
- * Digunakan oleh: src/components/home/Reviews.tsx, src/app/[locale]/reviews/page.tsx
+ * Digunakan oleh: src/lib/reviews.ts (fallback & digabung dengan ulasan dari Supabase)
  */
 export const initialReviews: ReviewItem[] = [
   {

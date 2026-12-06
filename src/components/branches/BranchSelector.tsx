@@ -14,7 +14,7 @@ interface BranchSelectorProps {
  * Pemilih Cabang Wajib (Section 3 — Branch Selection System):
  * Mencegah pelanggan salah menghubungi cabang sebelum reservasi, order pastry WA,
  * atau kontak gerai.
- * Digunakan oleh: ReservationForm, ProductCard (modal WA), ContactPage, SpacePage.
+ * Digunakan oleh: ReservationForm, ProductCard (modal WA), ContactPage, SpacePage, WriteReviewPage.
  */
 export function BranchSelector({
   selectedBranchId,

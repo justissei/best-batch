@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { branches, initialReviews } from "@/data/branches";
+import { branches } from "@/data/branches";
+import { getReviews } from "@/lib/reviews";
 import { getProducts } from "@/lib/products";
 import { formatCurrency } from "@/lib/currency";
 
@@ -86,7 +87,7 @@ export async function Reviews({ locale, dict }: ReviewsProps) {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {initialReviews.map((rev) => {
+            {(await getReviews()).slice(0, 3).map((rev) => {
               const branchName =
                 branches.find((b) => b.id === rev.branchId)?.name || "";
               return (

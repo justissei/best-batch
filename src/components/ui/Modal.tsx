@@ -16,7 +16,7 @@ interface ModalProps {
 /**
  * Dialog modal aksesibel (mendukung tombol Escape & klik backdrop).
  * Digunakan oleh: CheckoutPage (konfirmasi pembayaran), ProductCard (pemilihan cabang WA),
- * AdminProductsPage (form tambah/edit produk).
+ * AdminProductsPage (form tambah/edit produk), SecurityAccountPage (catatan No. Handphone).
  */
 export function Modal({ isOpen, onClose, title, closeLabel = "Close", size = "md", children }: ModalProps) {
   useEffect(() => {

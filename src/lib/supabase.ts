@@ -6,7 +6,7 @@ let client: SupabaseClient | null = null;
  * Klien Supabase sisi browser (sesi auth disimpan di localStorage oleh supabase-js).
  * Dibuat lazy agar `next build` tetap lolos tanpa env; keamanan data dijaga RLS (lihat supabase-schema.sql).
  * Digunakan oleh: src/hooks/useAuth.ts, src/hooks/useCart.ts,
- * src/app/[locale]/account/page.tsx, src/app/[locale]/shop/checkout/page.tsx,
+ * src/app/[locale]/account/page.tsx, src/app/[locale]/account/settings/page.tsx, src/app/[locale]/shop/checkout/page.tsx,
  * src/components/layout/AdminShell.tsx, src/components/layout/Navigation.tsx, src/app/[locale]/admin/page.tsx,
  * src/app/[locale]/admin/products/page.tsx
  */

@@ -14,8 +14,8 @@ drop policy if exists "admins_self_read" on public.admins;
 create policy "admins_self_read" on public.admins
   for select using (user_id = auth.uid());
 -- Tidak ada policy insert/update/delete: admin hanya bisa ditambah lewat SQL Editor, contoh:
---   insert into public.admins (user_id)
---   select id from auth.users where email = 'admin@contoh.com';
+insert into public.admins (user_id)
+select id from auth.users where email = 'ardiansyahdaud@gmail.com';
 
 create or replace function public.is_admin()
 returns boolean
@@ -229,3 +229,86 @@ create policy "product_images_admin_update" on storage.objects
 drop policy if exists "product_images_admin_delete" on storage.objects;
 create policy "product_images_admin_delete" on storage.objects
   for delete to authenticated using (bucket_id = 'product-images' and public.is_admin());
+
+-- ============================================================
+-- HAK AKSES TABEL (project Supabase baru tidak memberi grant otomatis ke anon/authenticated;
+-- tanpa ini muncul "permission denied for table ...". Baris mana yang boleh tetap diatur RLS di atas)
+-- ============================================================
+grant usage on schema public to anon, authenticated;
+grant select on public.products to anon, authenticated;
+grant insert, update, delete on public.products to authenticated;
+grant select, insert, update, delete on public.profiles, public.carts to authenticated;
+grant select on public.orders, public.admins to authenticated;
+
+-- ============================================================
+-- ALAMAT PENGIRIMAN (maks. 5 per akun, tepat satu alamat utama)
+-- ============================================================
+create table if not exists public.addresses (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  label text not null default 'home' check (label in ('home', 'office', 'other')),
+  full_name text not null check (length(full_name) between 1 and 120),
+  phone text not null check (length(phone) between 6 and 30),
+  address text not null check (length(address) between 5 and 500),
+  city text not null check (length(city) between 2 and 80),
+  postal_code text not null check (length(postal_code) between 3 and 10),
+  is_primary boolean not null default false,
+  created_at timestamptz not null default now()
+);
+create unique index if not exists addresses_one_primary on public.addresses (user_id) where is_primary;
+
+alter table public.addresses enable row level security;
+drop policy if exists "addresses_own" on public.addresses;
+create policy "addresses_own" on public.addresses
+  for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
+grant select, insert, update, delete on public.addresses to authenticated;
+
+-- Batas 5 alamat; alamat pertama otomatis jadi alamat utama.
+create or replace function public.addresses_before_insert()
+returns trigger language plpgsql security definer set search_path = public
+as $$
+begin
+  perform pg_advisory_xact_lock(hashtext(new.user_id::text));
+  if (select count(*) from public.addresses where user_id = new.user_id) >= 5 then
+    raise exception 'ADDRESS_LIMIT';
+  end if;
+  if not exists (select 1 from public.addresses where user_id = new.user_id and is_primary) then
+    new.is_primary := true;
+  end if;
+  return new;
+end;
+$$;
+drop trigger if exists addresses_before_insert on public.addresses;
+create trigger addresses_before_insert before insert on public.addresses
+  for each row execute function public.addresses_before_insert();
+
+-- Alamat utama dihapus → alamat tertua berikutnya menjadi alamat utama.
+create or replace function public.addresses_after_delete()
+returns trigger language plpgsql security definer set search_path = public
+as $$
+begin
+  if old.is_primary then
+    update public.addresses set is_primary = true
+    where id = (select id from public.addresses where user_id = old.user_id order by created_at limit 1);
+  end if;
+  return null;
+end;
+$$;
+drop trigger if exists addresses_after_delete on public.addresses;
+create trigger addresses_after_delete after delete on public.addresses
+  for each row execute function public.addresses_after_delete();
+
+-- Ganti alamat utama dalam satu transaksi (lepas dulu yang lama agar unique index tidak bentrok).
+create or replace function public.set_primary_address(p_id uuid)
+returns void language plpgsql security invoker set search_path = public
+as $$
+begin
+  if not exists (select 1 from public.addresses where id = p_id and user_id = auth.uid()) then
+    raise exception 'ADDRESS_NOT_FOUND';
+  end if;
+  update public.addresses set is_primary = false where user_id = auth.uid() and is_primary;
+  update public.addresses set is_primary = true where id = p_id;
+end;
+$$;
+revoke all on function public.set_primary_address(uuid) from public, anon;
+grant execute on function public.set_primary_address(uuid) to authenticated;

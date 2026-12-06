@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/Button";
 /**
  * Halaman Masuk / Daftar akun (Supabase Auth, email + kata sandi).
  * Mendukung `?next=/<locale>/...` untuk kembali ke halaman asal (mis. checkout) setelah login.
+ * Mode "lupa kata sandi" mengirim email reset; tautannya membuka `/account/settings?recovery=1`.
  */
 export default function LoginPage() {
   const params = useParams<{ locale: string }>();
@@ -18,7 +19,7 @@ export default function LoginPage() {
   const dict = getDictionary(locale).auth;
   const { user } = useAuth();
 
-  const [mode, setMode] = useState<"login" | "register">("login");
+  const [mode, setMode] = useState<"login" | "register" | "forgot">("login");
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -39,7 +40,13 @@ export default function LoginPage() {
     setStatus(null);
     try {
       const auth = getSupabase().auth;
-      if (mode === "login") {
+      if (mode === "forgot") {
+        const { error } = await auth.resetPasswordForEmail(email, {
+          redirectTo: `${window.location.origin}/${locale}/account/settings?recovery=1`,
+        });
+        if (error) throw error;
+        setStatus({ type: "info", msg: dict.resetSent });
+      } else if (mode === "login") {
         const { error } = await auth.signInWithPassword({ email, password });
         if (error) throw error;
       } else {
@@ -72,11 +79,23 @@ export default function LoginPage() {
             {dict.eyebrow}
           </span>
           <h1 className="mt-3 text-3xl md:text-4xl font-bold text-[#232322]">
-            {mode === "login" ? dict.titleLogin : dict.titleRegister}
+            {mode === "login" ? dict.titleLogin : mode === "register" ? dict.titleRegister : dict.titleForgot}
           </h1>
           <p className="mt-3 text-sm text-[#3a3a38]">{dict.subtitle}</p>
 
           <div className="mt-8 bg-white border border-[#232322]/15 p-7">
+            {mode === "forgot" ? (
+              <button
+                type="button"
+                onClick={() => {
+                  setMode("login");
+                  setStatus(null);
+                }}
+                className="mb-6 font-mono-code text-xs tracking-[0.08em] uppercase text-[#3a3a38] hover:text-[#232322] underline underline-offset-4"
+              >
+                {dict.backToLogin}
+              </button>
+            ) : (
             <div role="tablist" className="grid grid-cols-2 border border-[#232322]/15 mb-6">
               {(["login", "register"] as const).map((m) => (
                 <button
@@ -97,6 +116,7 @@ export default function LoginPage() {
                 </button>
               ))}
             </div>
+            )}
 
             <form onSubmit={handleSubmit} className="space-y-4">
               {mode === "register" && (
@@ -125,6 +145,7 @@ export default function LoginPage() {
                   className={inputClass}
                 />
               </label>
+              {mode !== "forgot" && (
               <label className="block">
                 <span className="sr-only">{dict.password}</span>
                 <input
@@ -138,6 +159,20 @@ export default function LoginPage() {
                   className={inputClass}
                 />
               </label>
+              )}
+
+              {mode === "login" && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMode("forgot");
+                    setStatus(null);
+                  }}
+                  className="text-xs text-[#3a3a38] hover:text-[#232322] underline underline-offset-4"
+                >
+                  {dict.forgotPassword}
+                </button>
+              )}
 
               {status && (
                 <p
@@ -154,7 +189,13 @@ export default function LoginPage() {
               )}
 
               <Button type="submit" fullWidth disabled={busy}>
-                {busy ? dict.processing : mode === "login" ? dict.submitLogin : dict.submitRegister}
+                {busy
+                  ? dict.processing
+                  : mode === "login"
+                    ? dict.submitLogin
+                    : mode === "register"
+                      ? dict.submitRegister
+                      : dict.submitForgot}
               </Button>
             </form>
           </div>

@@ -8,7 +8,7 @@ import { getSupabase } from "@/lib/supabase";
  * Hook status login Supabase Auth: `user` (null = tamu) dan `loading` (sesi belum terbaca).
  * Aksi masuk/daftar/keluar dipanggil langsung lewat `getSupabase().auth` di halaman terkait.
  * Digunakan oleh: src/hooks/useCart.ts, src/components/layout/Header.tsx, src/components/layout/Navigation.tsx,
- * src/app/[locale]/login/page.tsx, src/app/[locale]/account/page.tsx,
+ * src/app/[locale]/login/page.tsx, src/app/[locale]/account/page.tsx, src/app/[locale]/account/settings/page.tsx,
  * src/app/[locale]/shop/checkout/page.tsx, src/components/layout/AdminShell.tsx
  */
 export function useAuth() {

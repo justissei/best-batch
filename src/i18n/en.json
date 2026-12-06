@@ -130,7 +130,8 @@
     "thanks": "Thanks — your batch is confirmed.",
     "continueShopping": "Continue Shopping",
     "outOfStock": "Not enough stock for {name}. Please reduce the quantity in your cart.",
-    "close": "Close"
+    "close": "Close",
+    "savedAddress": "Choose a saved address"
   },
   "contact": {
     "eyebrow": "Contact & Wholesale",
@@ -178,7 +179,12 @@
     "submitRegister": "Register",
     "processing": "Processing…",
     "checkEmail": "Account created. Check your email to confirm it, then sign in.",
-    "genericError": "Something went wrong. Please try again."
+    "genericError": "Something went wrong. Please try again.",
+    "forgotPassword": "Forgot password?",
+    "titleForgot": "Reset your password",
+    "submitForgot": "Send Reset Link",
+    "resetSent": "If the email is registered, a password reset link has been sent. Check your inbox.",
+    "backToLogin": "← Back to sign in"
   },
   "account": {
     "eyebrow": "Account",
@@ -190,7 +196,8 @@
     "loading": "Loading…",
     "loadFailed": "Could not load your order history.",
     "total": "Total",
-    "adminDashboard": "Admin Dashboard"
+    "adminDashboard": "Admin Dashboard",
+    "settings": "Account Settings"
   },
   "about": {
     "visitTitle": "Visit Your Nearest BEST/BATCH",
@@ -321,5 +328,50 @@
   },
   "meta": {
     "description": "Small-batch specialty coffee roastery and artisan pastry in Aloha PIK 2, Golf Island PIK 2, and Sunter."
+  },
+  "settings": {
+    "eyebrow": "Account",
+    "title": "Account Settings",
+    "back": "← Back to Account",
+    "profileTitle": "Profile",
+    "fullName": "Full Name",
+    "saveName": "Save Name",
+    "nameSaved": "Name saved.",
+    "addressesTitle": "Shipping Addresses",
+    "addressesHint": "Up to {max} addresses. The primary address is used automatically at checkout.",
+    "addAddress": "+ Add Address",
+    "editAddress": "Edit Address",
+    "newAddress": "New Address",
+    "noAddresses": "No saved addresses yet.",
+    "limitReached": "You've reached the {max}-address limit. Delete one to add a new one.",
+    "primary": "Primary Address",
+    "other": "Other Address",
+    "makePrimary": "Make Primary",
+    "edit": "Edit",
+    "delete": "Delete",
+    "confirmDelete": "Delete this address?",
+    "save": "Save",
+    "cancel": "Cancel",
+    "saved": "Address saved.",
+    "labelField": "Label",
+    "labels": {
+      "home": "Home",
+      "office": "Office",
+      "other": "Other"
+    },
+    "recipient": "Recipient Name",
+    "phone": "Phone Number (+62)",
+    "address": "Full Address",
+    "city": "City",
+    "postalCode": "Postal Code",
+    "passwordTitle": "Change Password",
+    "newPassword": "New Password (min. 6 characters)",
+    "confirmPassword": "Repeat New Password",
+    "savePassword": "Save Password",
+    "passwordMismatch": "The passwords don't match.",
+    "passwordSaved": "Password changed.",
+    "recoveryNotice": "You signed in with a reset link. Please set a new password below.",
+    "loading": "Loading…",
+    "error": "Something went wrong. Please try again."
   }
 }

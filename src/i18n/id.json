@@ -130,7 +130,8 @@
     "thanks": "Terima kasih — pesanan Anda dikonfirmasi.",
     "continueShopping": "Lanjut Belanja",
     "outOfStock": "Stok {name} tidak mencukupi. Kurangi jumlahnya di keranjang.",
-    "close": "Tutup"
+    "close": "Tutup",
+    "savedAddress": "Pilih alamat tersimpan"
   },
   "contact": {
     "eyebrow": "Kontak & Grosir",
@@ -178,7 +179,12 @@
     "submitRegister": "Daftar",
     "processing": "Memproses…",
     "checkEmail": "Akun dibuat. Cek email Anda untuk konfirmasi, lalu masuk.",
-    "genericError": "Terjadi kesalahan. Coba lagi."
+    "genericError": "Terjadi kesalahan. Coba lagi.",
+    "forgotPassword": "Lupa kata sandi?",
+    "titleForgot": "Atur ulang kata sandi",
+    "submitForgot": "Kirim Tautan Reset",
+    "resetSent": "Jika email terdaftar, tautan untuk mengatur ulang kata sandi sudah dikirim. Cek kotak masuk Anda.",
+    "backToLogin": "← Kembali ke halaman masuk"
   },
   "account": {
     "eyebrow": "Akun",
@@ -190,7 +196,8 @@
     "loading": "Memuat…",
     "loadFailed": "Gagal memuat riwayat pesanan.",
     "total": "Total",
-    "adminDashboard": "Dashboard Admin"
+    "adminDashboard": "Dashboard Admin",
+    "settings": "Pengaturan Akun"
   },
   "about": {
     "visitTitle": "Kunjungi Cabang Terdekat Kami",
@@ -321,5 +328,50 @@
   },
   "meta": {
     "description": "Kopi spesialti yang disangrai dalam batch kecil dan pastry artisan di Aloha PIK 2, Golf Island PIK 2, dan Sunter."
+  },
+  "settings": {
+    "eyebrow": "Akun",
+    "title": "Pengaturan Akun",
+    "back": "← Kembali ke Akun",
+    "profileTitle": "Profil",
+    "fullName": "Nama Lengkap",
+    "saveName": "Simpan Nama",
+    "nameSaved": "Nama berhasil disimpan.",
+    "addressesTitle": "Alamat Pengiriman",
+    "addressesHint": "Maksimal {max} alamat. Alamat utama dipakai otomatis saat checkout.",
+    "addAddress": "+ Tambah Alamat",
+    "editAddress": "Ubah Alamat",
+    "newAddress": "Alamat Baru",
+    "noAddresses": "Belum ada alamat tersimpan.",
+    "limitReached": "Batas {max} alamat tercapai. Hapus salah satu untuk menambah yang baru.",
+    "primary": "Alamat Utama",
+    "other": "Alamat Lainnya",
+    "makePrimary": "Jadikan Utama",
+    "edit": "Ubah",
+    "delete": "Hapus",
+    "confirmDelete": "Hapus alamat ini?",
+    "save": "Simpan",
+    "cancel": "Batal",
+    "saved": "Alamat disimpan.",
+    "labelField": "Label",
+    "labels": {
+      "home": "Rumah",
+      "office": "Kantor",
+      "other": "Lainnya"
+    },
+    "recipient": "Nama Penerima",
+    "phone": "Nomor Telepon (+62)",
+    "address": "Alamat Lengkap",
+    "city": "Kota",
+    "postalCode": "Kode Pos",
+    "passwordTitle": "Ubah Kata Sandi",
+    "newPassword": "Kata Sandi Baru (min. 6 karakter)",
+    "confirmPassword": "Ulangi Kata Sandi Baru",
+    "savePassword": "Simpan Kata Sandi",
+    "passwordMismatch": "Kedua kata sandi tidak sama.",
+    "passwordSaved": "Kata sandi berhasil diubah.",
+    "recoveryNotice": "Anda masuk lewat tautan reset. Silakan buat kata sandi baru di bawah ini.",
+    "loading": "Memuat…",
+    "error": "Terjadi kesalahan. Coba lagi."
   }
 }

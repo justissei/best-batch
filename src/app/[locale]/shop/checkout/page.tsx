@@ -17,7 +17,8 @@ import { useProducts } from "@/components/products/ProductsProvider";
  * Halaman Checkout (`/shop/checkout`):
  * Mempertahankan logika kalkulasi pengiriman + surcharge pembayaran + modal konfirmasi demo
  * dari file `bestbatch.html` dengan tipe data TypeScript.
- * Wajib login (tamu dialihkan ke `/login?next=...`); alamat diisi otomatis dari tabel `profiles`,
+ * Wajib login (tamu dialihkan ke `/login?next=...`); alamat diisi otomatis dari alamat utama (tabel `addresses`,
+ * dikelola di /account/settings); alamat pertama yang dipakai checkout disimpan sebagai alamat utama.
  * pesanan dibuat lewat RPC `place_order` (cek & kurangi stok, harga dari database). Pembayaran tetap demo.
  */
 
@@ -31,6 +32,9 @@ const SHIPPING_FIELDS = [
 
 type ShippingForm = Record<(typeof SHIPPING_FIELDS)[number]["name"], string>;
 const EMPTY_SHIPPING: ShippingForm = { full_name: "", phone: "", address: "", city: "", postal_code: "" };
+type SavedAddress = ShippingForm & { id: string; label: "home" | "office" | "other"; is_primary: boolean };
+const toShipping = ({ full_name, phone, address, city, postal_code }: ShippingForm): ShippingForm =>
+  ({ full_name, phone, address, city, postal_code });
 export default function CheckoutPage() {
   const params = useParams<{ locale: string }>();
   const router = useRouter();
@@ -44,6 +48,7 @@ export default function CheckoutPage() {
   const [orderNumber, setOrderNumber] = useState<string | null>(null);
   const { user, loading } = useAuth();
   const [shippingForm, setShippingForm] = useState<ShippingForm>(EMPTY_SHIPPING);
+  const [savedAddresses, setSavedAddresses] = useState<SavedAddress[]>([]);
   const [submitting, setSubmitting] = useState(false);
   const [orderError, setOrderError] = useState<string | null>(null);
 
@@ -56,7 +61,7 @@ export default function CheckoutPage() {
     postal_code: dict.checkout.postalCode,
   };
 
-  // Tamu wajib login dulu; setelah login, isi otomatis alamat dari profil terakhir.
+  // Tamu wajib login dulu; setelah login, isi otomatis dari alamat utama.
   useEffect(() => {
     if (loading) return;
     if (!user) {
@@ -64,18 +69,18 @@ export default function CheckoutPage() {
       return;
     }
     getSupabase()
-      .from("profiles")
-      .select("full_name, phone, address, city, postal_code")
-      .eq("id", user.id)
-      .maybeSingle()
+      .from("addresses")
+      .select("id, label, full_name, phone, address, city, postal_code, is_primary")
+      .order("is_primary", { ascending: false })
+      .order("created_at")
       .then(({ data }) => {
-        setShippingForm({
-          full_name: data?.full_name || (user.user_metadata?.full_name as string) || "",
-          phone: data?.phone || "",
-          address: data?.address || "",
-          city: data?.city || "",
-          postal_code: data?.postal_code || "",
-        });
+        const list = (data as SavedAddress[]) ?? [];
+        setSavedAddresses(list);
+        setShippingForm(
+          list[0]
+            ? toShipping(list[0])
+            : { ...EMPTY_SHIPPING, full_name: (user.user_metadata?.full_name as string) || "" }
+        );
       });
   }, [user, loading, locale, router]);
 
@@ -104,9 +109,8 @@ export default function CheckoutPage() {
       setSubmitting(false);
       return;
     }
-    await supabase
-      .from("profiles")
-      .upsert({ id: user.id, ...shippingForm, updated_at: new Date().toISOString() });
+    // Belum punya alamat tersimpan → simpan alamat ini (otomatis jadi alamat utama). Gagal simpan tidak membatalkan pesanan.
+    if (savedAddresses.length === 0) await supabase.from("addresses").insert(shippingForm);
     setSubmitting(false);
     setOrderNumber(generated);
   };
@@ -152,6 +156,27 @@ export default function CheckoutPage() {
                 <h2 className="text-lg font-bold mb-4">
                   {dict.checkout.shippingInfo}
                 </h2>
+                {savedAddresses.length > 1 && (
+                  <label className="block mb-4">
+                    <span className="block font-mono-code text-[11px] tracking-[0.08em] uppercase text-[#8b8c8e] mb-2">
+                      {dict.checkout.savedAddress}
+                    </span>
+                    <select
+                      defaultValue={savedAddresses[0].id}
+                      onChange={(e) => {
+                        const picked = savedAddresses.find((a) => a.id === e.target.value);
+                        if (picked) setShippingForm(toShipping(picked));
+                      }}
+                      className="w-full px-3.5 py-3 border border-[#d8d6d0] rounded-[3px] text-sm bg-white"
+                    >
+                      {savedAddresses.map((a) => (
+                        <option key={a.id} value={a.id}>
+                          {(a.is_primary ? dict.settings.primary : dict.settings.labels[a.label]) + " · " + a.full_name + ", " + a.city}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                )}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {SHIPPING_FIELDS.map((field) => (
                     <input

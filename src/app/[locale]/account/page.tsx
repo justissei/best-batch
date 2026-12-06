@@ -20,7 +20,7 @@ interface OrderRow {
 }
 
 /**
- * Halaman Akun (`/account`): info akun, riwayat pesanan dari tabel `orders`, tombol keluar,
+ * Halaman Akun (`/account`): info akun, riwayat pesanan dari tabel `orders`, tautan Pengaturan Akun, tombol keluar,
  * dan tautan Dashboard Admin bila akun terdaftar di tabel `admins`.
  * Tamu dialihkan ke `/login?next=/<locale>/account`.
  */
@@ -90,6 +90,12 @@ export default function AccountPage() {
                   {dict.adminDashboard} →
                 </Link>
               )}
+              <Link
+                href={`/${locale}/account/settings`}
+                className="inline-flex items-center justify-center font-mono-code text-xs tracking-[0.1em] uppercase px-7 py-3.5 border border-[#232322] text-[#232322] rounded-[3px] hover:bg-[#232322] hover:text-white transition-colors"
+              >
+                {dict.settings}
+              </Link>
               <Button type="button" variant="ghost" onClick={handleLogout}>
                 {dict.logout}
               </Button>
